@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title='Quản Lý Giải Đấu', activePage=''">
+<head>
+    <title>Quản Lý Giải Đấu</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <div th:replace="~{admin/sidebar :: adminSidebar('tournaments')}"></div>
+            
+            <!-- Panel Content -->
+            <div class="admin-content-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fa-solid fa-trophy text-secondary"></i> Quản Lý Giải Đấu</h2>
+                    <a th:href="@{/admin/tournaments/new}" class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-plus"></i> Thêm Giải Đấu
+                    </a>
+                </div>
+
+                <div class="table-responsive" style="margin-top: 20px;">
+                    <table class="bongda-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 80px; text-align: center;">ID</th>
+                                <th>Giải Đấu</th>
+                                <th>Mùa Giải</th>
+                                <th>Mô tả</th>
+                                <th style="width: 180px; text-align: center;">Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="t : ${tournaments}">
+                                <td style="text-align: center; font-weight: 700; color: var(--text-muted);" th:text="${t.id}">1</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <img th:src="${t.logoUrl != null && !t.logoUrl.isEmpty() ? t.logoUrl : 'https://api.dicebear.com/7.x/initials/svg?seed=' + t.name}" 
+                                             alt="Logo" 
+                                             style="width: 30px; height: 30px; object-fit: contain;">
+                                        <span th:text="${t.name}" style="font-weight: 600;">Tournament Name</span>
+                                    </div>
+                                </td>
+                                <td th:text="${t.season}">2026/27</td>
+                                <td th:text="${t.description != null && !t.description.isEmpty() ? t.description : 'Không có mô tả'}" style="font-size: 0.85rem; color: var(--text-muted);">Description</td>
+                                <td style="text-align: center;">
+                                    <a th:href="@{/admin/tournaments/{id}/edit(id=${t.id})}" class="btn btn-secondary btn-sm" style="padding: 6px 12px; margin-right: 5px;">
+                                        <i class="fa-solid fa-pen-to-square text-primary"></i> Sửa
+                                    </a>
+                                    <a th:href="@{/admin/tournaments/{id}/delete(id=${t.id})}" 
+                                       class="btn btn-danger btn-sm" 
+                                       style="padding: 6px 12px;"
+                                       onclick="return confirm('Bạn có chắc chắn muốn xóa giải đấu này? Thao tác này có thể ảnh hưởng đến lịch thi đấu và bảng xếp hạng!')">
+                                        <i class="fa-solid fa-trash-can"></i> Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(tournaments)}">
+                                <td colspan="5" class="text-center text-muted py-4">Chưa có giải đấu nào được lưu trong hệ thống.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

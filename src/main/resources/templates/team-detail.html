@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title=${team.name}, activePage='teams'">
+<head>
+    <title th:text="${team.name}">Chi tiết câu lạc bộ</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <!-- Back Button -->
+        <a th:href="@{/teams}" class="btn btn-secondary btn-sm" style="margin-bottom: 25px;">
+            <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách
+        </a>
+
+        <!-- Club Info Banner -->
+        <div class="card" style="display: flex; gap: 40px; align-items: center; padding: 40px; margin-bottom: 40px; flex-wrap: wrap;">
+            <div style="flex: 0 0 160px; text-align: center; margin: 0 auto;">
+                <img th:src="${team.logoUrl != null && !team.logoUrl.isEmpty() ? team.logoUrl : 'https://api.dicebear.com/7.x/initials/svg?seed=' + team.name}" 
+                     alt="Club Logo" 
+                     style="width: 140px; height: 140px; object-fit: contain; padding: 5px; background: rgba(255, 255, 255, 0.02); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+            </div>
+            
+            <div style="flex: 1; min-width: 280px;">
+                <span class="hero-banner-tag" style="background: var(--primary); color: white;" th:text="${team.tournament != null ? team.tournament.name : 'Giao hữu'}">Giải đấu</span>
+                <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 900; margin: 10px 0 5px 0;" th:text="${team.name}">Club Name</h1>
+                <p style="color: var(--secondary); font-weight: 700; letter-spacing: 2px; margin-bottom: 20px;" th:text="${team.shortName}">SHORTNAME</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; font-size: 0.9rem; border-top: 1px solid var(--border-color); padding-top: 20px;">
+                    <div>
+                        <span style="color: var(--text-muted); display: block;">Sân vận động</span>
+                        <strong style="font-size: 1rem;" th:text="${team.stadium != null && !team.stadium.isEmpty() ? team.stadium : 'Chưa cập nhật'}">Stadium</strong>
+                    </div>
+                    <div>
+                        <span style="color: var(--text-muted); display: block;">Huấn luyện viên</span>
+                        <strong style="font-size: 1rem;" th:text="${team.coach != null && !team.coach.isEmpty() ? team.coach : 'Chưa cập nhật'}">Coach</strong>
+                    </div>
+                    <div>
+                        <span style="color: var(--text-muted); display: block;">Năm thành lập</span>
+                        <strong style="font-size: 1rem;" th:text="${team.foundedYear != null ? team.foundedYear : 'Chưa cập nhật'}">Year</strong>
+                    </div>
+                    <div>
+                        <span style="color: var(--text-muted); display: block;">Thành phố</span>
+                        <strong style="font-size: 1rem;" th:text="${team.city != null && !team.city.isEmpty() ? team.city : 'Chưa cập nhật'}">City</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Squad List -->
+        <h2 class="news-feed-title" style="margin-bottom: 20px;"><i class="fa-solid fa-users text-secondary"></i> Đội Hình Cầu Thủ</h2>
+        <div class="card" style="padding: 24px;">
+            <div class="table-responsive">
+                <table class="bongda-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 70px; text-align: center;">Số áo</th>
+                            <th>Cầu Thủ</th>
+                            <th>Vị Trí</th>
+                            <th>Quốc Tịch</th>
+                            <th style="text-align: center; width: 80px;">Bàn thắng</th>
+                            <th style="text-align: center; width: 80px;">Kiến tạo</th>
+                            <th style="text-align: center; width: 70px;">Thẻ vàng</th>
+                            <th style="text-align: center; width: 70px;">Thẻ đỏ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p : ${players}">
+                            <td style="text-align: center; font-weight: 700; font-family: var(--font-heading); font-size: 1.1rem; color: var(--secondary);" 
+                                th:text="${p.jerseyNumber != null ? p.jerseyNumber : '-'}">10</td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <img th:src="${p.photoUrl != null && !p.photoUrl.isEmpty() ? p.photoUrl : 'https://api.dicebear.com/7.x/bottts/svg?seed=' + p.name}" 
+                                         alt="Player Photo" 
+                                         style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color);">
+                                    <div>
+                                        <div style="font-weight: 600;" th:text="${p.name}">Player Name</div>
+                                        <div style="font-size: 0.75rem; color: var(--text-muted);" th:text="${p.dateOfBirth != null ? #temporals.format(p.dateOfBirth, 'dd/MM/yyyy') : 'Chưa rõ ngày sinh'}">DOB</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span style="font-weight: 600; padding: 2px 6px; border-radius: var(--radius-sm); font-size: 0.8rem;"
+                                      th:classappend="${p.position.name() == 'FWD' ? 'text-danger' : (p.position.name() == 'MID' ? 'text-primary' : (p.position.name() == 'DEF' ? 'text-success' : 'text-warning'))}"
+                                      th:text="${p.position}">FWD</span>
+                            </td>
+                            <td th:text="${p.nationality != null && !p.nationality.isEmpty() ? p.nationality : 'Chưa cập nhật'}">Nationality</td>
+                            <td style="text-align: center; font-weight: 600;" th:text="${p.goals}">0</td>
+                            <td style="text-align: center; font-weight: 600;" th:text="${p.assists}">0</td>
+                            <td style="text-align: center; color: #eab308;" th:text="${p.yellowCards}">0</td>
+                            <td style="text-align: center; color: var(--danger);" th:text="${p.redCards}">0</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(players)}">
+                            <td colspan="8" class="text-center text-muted py-4">Chưa có thông tin cầu thủ cho đội bóng này.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

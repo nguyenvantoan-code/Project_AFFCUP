@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title='Admin Dashboard', activePage=''">
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <div th:replace="~{admin/sidebar :: adminSidebar('dashboard')}"></div>
+            
+            <!-- Panel Content -->
+            <div class="admin-content-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fa-solid fa-chart-line text-primary"></i> Tổng Quan Hệ Thống</h2>
+                </div>
+
+                <p style="color: var(--text-muted); margin-bottom: 30px;">Chào mừng bạn quay lại trang quản lý. Dưới đây là thống kê sơ lược các dữ liệu hiện có trong hệ thống.</p>
+
+                <!-- Statistics Grid -->
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <i class="fa-solid fa-trophy text-secondary" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                        <span class="admin-stat-val" th:text="${stats.tournamentsCount}">0</span>
+                        <span class="admin-stat-lbl">Giải đấu</span>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fa-solid fa-shield-halved text-primary" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                        <span class="admin-stat-val" th:text="${stats.teamsCount}">0</span>
+                        <span class="admin-stat-lbl">Đội bóng</span>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fa-solid fa-users text-info" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                        <span class="admin-stat-val" th:text="${stats.playersCount}">0</span>
+                        <span class="admin-stat-lbl">Cầu thủ</span>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fa-solid fa-calendar-days text-success" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                        <span class="admin-stat-val" th:text="${stats.matchesCount}">0</span>
+                        <span class="admin-stat-lbl">Trận đấu</span>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fa-solid fa-newspaper text-warning" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                        <span class="admin-stat-val" th:text="${stats.newsCount}">0</span>
+                        <span class="admin-stat-lbl">Tin tức</span>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fa-solid fa-user-gear text-danger" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                        <span class="admin-stat-val" th:text="${stats.usersCount}">0</span>
+                        <span class="admin-stat-lbl">Thành viên</span>
+                    </div>
+                </div>
+
+                <!-- Admin Action shortcuts -->
+                <div class="card" style="background: rgba(255, 255, 255, 0.01); padding: 25px; border-radius: var(--radius-md);">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 15px;"><i class="fa-solid fa-bolt text-secondary"></i> Lối tắt thao tác nhanh</h3>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <a th:href="@{/admin/tournaments/new}" class="btn btn-secondary btn-sm"><i class="fa-solid fa-plus"></i> Thêm giải đấu</a>
+                        <a th:href="@{/admin/teams/new}" class="btn btn-secondary btn-sm"><i class="fa-solid fa-plus"></i> Thêm đội bóng</a>
+                        <a th:href="@{/admin/players/new}" class="btn btn-secondary btn-sm"><i class="fa-solid fa-plus"></i> Thêm cầu thủ</a>
+                        <a th:href="@{/admin/matches/new}" class="btn btn-secondary btn-sm"><i class="fa-solid fa-plus"></i> Tạo trận đấu</a>
+                        <a th:href="@{/admin/news/new}" class="btn btn-secondary btn-sm"><i class="fa-solid fa-plus"></i> Viết bài mới</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

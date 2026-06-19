@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title=${team.id != null ? 'Sửa Đội Bóng' : 'Thêm Đội Bóng'}, activePage=''">
+<head>
+    <title th:text="${team.id != null ? 'Sửa Đội Bóng' : 'Thêm Đội Bóng'}">Form Câu Lạc Bộ</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <div th:replace="~{admin/sidebar :: adminSidebar('teams')}"></div>
+            
+            <!-- Panel Content -->
+            <div class="admin-content-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <i class="fa-solid fa-shield-halved text-primary"></i> 
+                        <span th:text="${team.id != null ? 'Cập Nhật Câu Lạc Bộ' : 'Thêm Câu Lạc Bộ Mới'}">Form</span>
+                    </h2>
+                    <a th:href="@{/admin/teams}" class="btn btn-secondary btn-sm">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+
+                <!-- Team Form -->
+                <form th:action="@{/admin/teams/save}" method="post" class="admin-form" style="margin-top: 25px;">
+                    <input type="hidden" name="id" th:value="${team.id}">
+
+                    <div class="form-group">
+                        <label for="name">Tên câu lạc bộ *</label>
+                        <input type="text" id="name" name="name" class="form-control" 
+                               th:value="${team.name}" placeholder="Ví dụ: Manchester United, Chelsea..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shortName">Mã viết tắt (tối đa 3-5 ký tự)</label>
+                        <input type="text" id="shortName" name="shortName" class="form-control" maxlength="5"
+                               th:value="${team.shortName}" placeholder="Ví dụ: MUN, CHE, ARS...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tournamentId">Thuộc giải đấu</label>
+                        <select id="tournamentId" name="tournamentId" class="form-control" style="background-color: var(--bg-main);">
+                            <option value="">Không tham gia giải đấu (Đá giao hữu)</option>
+                            <option th:each="t : ${tournaments}" 
+                                    th:value="${t.id}" 
+                                    th:text="${t.name + ' (' + t.season + ')'}"
+                                    th:selected="${team.tournament != null && t.id == team.tournament.id}">Tournament</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="logoUrl">Đường dẫn Logo (URL)</label>
+                        <input type="url" id="logoUrl" name="logoUrl" class="form-control" 
+                               th:value="${team.logoUrl}" placeholder="https://example.com/logo.png">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="stadium">Sân vận động</label>
+                            <input type="text" id="stadium" name="stadium" class="form-control" 
+                                   th:value="${team.stadium}" placeholder="Ví dụ: Old Trafford">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="coach">Huấn luyện viên trưởng</label>
+                            <input type="text" id="coach" name="coach" class="form-control" 
+                                   th:value="${team.coach}" placeholder="Ví dụ: Erik ten Hag">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="foundedYear">Năm thành lập</label>
+                            <input type="number" id="foundedYear" name="foundedYear" class="form-control" min="1800" max="2100"
+                                   th:value="${team.foundedYear}" placeholder="Ví dụ: 1878">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">Thành phố</label>
+                            <input type="text" id="city" name="city" class="form-control" 
+                                   th:value="${team.city}" placeholder="Ví dụ: Manchester">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-floppy-disk"></i> Lưu Câu Lạc Bộ
+                        </button>
+                        <a th:href="@{/admin/teams}" class="btn btn-secondary">Hủy bỏ</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title=${player.id != null ? 'Sửa Cầu Thủ' : 'Thêm Cầu Thủ'}, activePage=''">
+<head>
+    <title th:text="${player.id != null ? 'Sửa Cầu Thủ' : 'Thêm Cầu Thủ'}">Form Cầu Thủ</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <div th:replace="~{admin/sidebar :: adminSidebar('players')}"></div>
+            
+            <!-- Panel Content -->
+            <div class="admin-content-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <i class="fa-solid fa-user-plus text-info"></i> 
+                        <span th:text="${player.id != null ? 'Cập Nhật Cầu Thủ' : 'Thêm Cầu Thủ Mới'}">Form</span>
+                    </h2>
+                    <a th:href="@{/admin/players}" class="btn btn-secondary btn-sm">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+
+                <!-- Player Form -->
+                <form th:action="@{/admin/players/save}" method="post" class="admin-form" style="margin-top: 25px;">
+                    <input type="hidden" name="id" th:value="${player.id}">
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="name">Họ và tên cầu thủ *</label>
+                            <input type="text" id="name" name="name" class="form-control" 
+                                   th:value="${player.name}" placeholder="Ví dụ: Cristiano Ronaldo..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jerseyNumber">Số áo</label>
+                            <input type="number" id="jerseyNumber" name="jerseyNumber" class="form-control" min="1" max="99"
+                                   th:value="${player.jerseyNumber}" placeholder="7">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="position">Vị trí thi đấu *</label>
+                            <select id="position" name="position" class="form-control" style="background-color: var(--bg-main);" required>
+                                <option value="">-- Chọn vị trí --</option>
+                                <option th:each="pos : ${positions}" 
+                                        th:value="${pos.name()}" 
+                                        th:text="${pos.name() + ' - ' + (pos.name() == 'GK' ? 'Thủ Môn' : (pos.name() == 'DEF' ? 'Hậu Vệ' : (pos.name() == 'MID' ? 'Tiền Vệ' : 'Tiền Đạo')))}"
+                                        th:selected="${player.position != null && pos.name() == player.position.name()}">GK</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="teamId">Câu lạc bộ chủ quản</label>
+                            <select id="teamId" name="teamId" class="form-control" style="background-color: var(--bg-main);">
+                                <option value="">Tự do (Không thuộc CLB nào)</option>
+                                <option th:each="t : ${teams}" 
+                                        th:value="${t.id}" 
+                                        th:text="${t.name}"
+                                        th:selected="${player.team != null && t.id == player.team.id}">Team</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="nationality">Quốc tịch</label>
+                            <input type="text" id="nationality" name="nationality" class="form-control" 
+                                   th:value="${player.nationality}" placeholder="Ví dụ: Bồ Đào Nha, Việt Nam...">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateOfBirth">Ngày sinh</label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth" class="form-control" style="background-color: var(--bg-main);"
+                                   th:value="${player.dateOfBirth != null ? #temporals.format(player.dateOfBirth, 'yyyy-MM-dd') : ''}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photoUrl">Đường dẫn ảnh cầu thủ (URL)</label>
+                        <input type="url" id="photoUrl" name="photoUrl" class="form-control" 
+                               th:value="${player.photoUrl}" placeholder="https://example.com/avatar.png">
+                    </div>
+
+                    <h3 style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--secondary); margin: 25px 0 15px 0; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                        <i class="fa-solid fa-square-poll-vertical"></i> Thống kê mùa giải
+                    </h3>
+
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                        <div class="form-group">
+                            <label for="goals">Bàn thắng</label>
+                            <input type="number" id="goals" name="goals" class="form-control" min="0" 
+                                   th:value="${player.goals}">
+                        </div>
+                        <div class="form-group">
+                            <label for="assists">Kiến tạo</label>
+                            <input type="number" id="assists" name="assists" class="form-control" min="0" 
+                                   th:value="${player.assists}">
+                        </div>
+                        <div class="form-group">
+                            <label for="yellowCards">Thẻ vàng</label>
+                            <input type="number" id="yellowCards" name="yellowCards" class="form-control" min="0" 
+                                   th:value="${player.yellowCards}">
+                        </div>
+                        <div class="form-group">
+                            <label for="redCards">Thẻ đỏ</label>
+                            <input type="number" id="redCards" name="redCards" class="form-control" min="0" 
+                                   th:value="${player.redCards}">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-floppy-disk"></i> Lưu Cầu Thủ
+                        </button>
+                        <a th:href="@{/admin/players}" class="btn btn-secondary">Hủy bỏ</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

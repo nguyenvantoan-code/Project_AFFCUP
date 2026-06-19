@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title='Bảng Xếp Hạng', activePage='standings'">
+<head>
+    <title>Bảng Xếp Hạng</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h1 class="news-feed-title"><i class="fa-solid fa-ranking-star text-primary"></i> Bảng Xếp Hạng Giải Đấu</h1>
+
+        <!-- Tournament Tabs Selection (JS-Free) -->
+        <div class="tournament-selector" style="flex-wrap: wrap; margin-bottom: 30px;">
+            <a th:each="t : ${tournaments}" 
+               th:href="@{/standings(tournamentId=${t.id})}" 
+               class="tab-btn" 
+               th:classappend="${t.id == activeTournamentId} ? 'active'"
+               th:text="${t.name}">Giải đấu</a>
+        </div>
+
+        <!-- Standings Table -->
+        <div class="card" style="padding: 24px;">
+            <div th:if="${activeTournamentId == null}" class="text-center text-muted py-4">
+                Chưa có thông tin giải đấu nào.
+            </div>
+            
+            <div th:if="${activeTournamentId != null}">
+                <div class="table-responsive">
+                    <table class="bongda-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px; text-align: center;">Hạng</th>
+                                <th>Câu Lạc Bộ</th>
+                                <th style="width: 80px; text-align: center;">Trận</th>
+                                <th style="width: 80px; text-align: center;">Thắng</th>
+                                <th style="width: 80px; text-align: center;">Hòa</th>
+                                <th style="width: 80px; text-align: center;">Thua</th>
+                                <th style="width: 100px; text-align: center;">Bàn Thắng/Bại</th>
+                                <th style="width: 80px; text-align: center;">HS</th>
+                                <th style="width: 80px; text-align: center; color: var(--secondary); font-weight: 800;">Điểm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="row, stat : ${standings}">
+                                <td style="text-align: center; font-weight: 700; font-family: var(--font-heading);" 
+                                    th:classappend="${stat.count <= 4} ? 'text-primary' : (${stat.count >= #lists.size(standings) - 2} ? 'text-danger' : '')"
+                                    th:text="${stat.count}">1</td>
+                                <td>
+                                    <a th:href="@{/teams/{id}(id=${row.team.id})}" style="display: flex; align-items: center; gap: 12px;">
+                                        <img th:src="${row.team.logoUrl != null && !row.team.logoUrl.isEmpty() ? row.team.logoUrl : 'https://api.dicebear.com/7.x/initials/svg?seed=' + row.team.name}" 
+                                             alt="Club Logo" 
+                                             style="width: 30px; height: 30px; object-fit: contain;">
+                                        <span th:text="${row.team.name}" style="font-weight: 600;">Club Name</span>
+                                    </a>
+                                </td>
+                                <td style="text-align: center;" th:text="${row.played}">0</td>
+                                <td style="text-align: center;" th:text="${row.won}">0</td>
+                                <td style="text-align: center;" th:text="${row.drawn}">0</td>
+                                <td style="text-align: center;" th:text="${row.lost}">0</td>
+                                <td style="text-align: center;" th:text="${row.goalsFor + ' - ' + row.goalsAgainst}">0 - 0</td>
+                                <td style="text-align: center; font-weight: 600;" 
+                                    th:classappend="${row.goalDifference > 0} ? 'text-primary' : (${row.goalDifference < 0} ? 'text-danger' : '')"
+                                    th:text="${row.goalDifference > 0 ? '+' + row.goalDifference : row.goalDifference}">0</td>
+                                <td style="text-align: center; font-weight: 800; font-size: 1.1rem; color: var(--secondary);" th:text="${row.points}">0</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(standings)}">
+                                <td colspan="9" class="text-center text-muted py-4">Chưa có số liệu xếp hạng cho giải đấu này.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Qualification Notes -->
+                <div style="margin-top: 24px; display: flex; gap: 20px; font-size: 0.8rem; color: var(--text-muted); flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="display: inline-block; width: 12px; height: 12px; background-color: var(--primary); border-radius: 50%;"></span>
+                        <span>Champions League (Top 4)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="display: inline-block; width: 12px; height: 12px; background-color: var(--danger); border-radius: 50%;"></span>
+                        <span>Xuống hạng</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title=${article.id != null ? 'Sửa Bài Viết' : 'Viết Tin Mới'}, activePage=''">
+<head>
+    <title th:text="${article.id != null ? 'Sửa Bài Viết' : 'Viết Tin Mới'}">Form Tin Tức</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <div th:replace="~{admin/sidebar :: adminSidebar('news')}"></div>
+            
+            <!-- Panel Content -->
+            <div class="admin-content-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <i class="fa-solid fa-newspaper text-warning"></i> 
+                        <span th:text="${article.id != null ? 'Cập Nhật Bài Viết' : 'Soạn Thảo Bài Viết Mới'}">Form</span>
+                    </h2>
+                    <a th:href="@{/admin/news}" class="btn btn-secondary btn-sm">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+
+                <!-- News Form -->
+                <form th:action="@{/admin/news/save}" method="post" class="admin-form" style="margin-top: 25px; max-width: 100%;">
+                    <input type="hidden" name="id" th:value="${article.id}">
+
+                    <div style="display: grid; grid-template-columns: 3fr 1fr; gap: 20px; flex-wrap: wrap;">
+                        <div class="form-group">
+                            <label for="title">Tiêu đề bài viết *</label>
+                            <input type="text" id="title" name="title" class="form-control" 
+                                   th:value="${article.title}" placeholder="Nhập tiêu đề tin tức nổi bật..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Danh mục *</label>
+                            <select id="category" name="category" class="form-control" style="background-color: var(--bg-main);" required>
+                                <option value="">-- Chọn danh mục --</option>
+                                <option value="Trận đấu" th:selected="${article.category == 'Trận đấu'}">Trận đấu</option>
+                                <option value="Chuyển nhượng" th:selected="${article.category == 'Chuyển nhượng'}">Chuyển nhượng</option>
+                                <option value="Phân tích" th:selected="${article.category == 'Phân tích'}">Phân tích</option>
+                                <option value="Ngoại lề" th:selected="${article.category == 'Ngoại lề'}">Ngoại lề</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thumbnailUrl">Đường dẫn ảnh thu nhỏ (URL Thumbnail)</label>
+                        <input type="url" id="thumbnailUrl" name="thumbnailUrl" class="form-control" 
+                               th:value="${article.thumbnailUrl}" placeholder="https://images.unsplash.com/photo-1234567...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content">Nội dung bài viết *</label>
+                        <textarea id="content" name="content" class="form-control" rows="12" 
+                                  placeholder="Soạn thảo nội dung bài viết tin tức tại đây..." th:text="${article.content}" required style="resize: vertical; font-size: 1rem; line-height: 1.6;"></textarea>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-paper-plane"></i> Lưu & Đăng Bài Viết
+                        </button>
+                        <a th:href="@{/admin/news}" class="btn btn-secondary">Hủy bỏ</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

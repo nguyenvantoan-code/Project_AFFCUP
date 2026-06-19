@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title='Đăng Ký', activePage=''">
+<head>
+    <title>Đăng Ký</title>
+</head>
+<body>
+    <div th:fragment="content" style="display: flex; justify-content: center; align-items: center; min-height: 70vh; padding: 20px 0;">
+        <div class="card" style="width: 100%; max-width: 480px; padding: 40px;">
+            <div class="modal-title">
+                <i class="fa-solid fa-user-plus text-primary" style="font-size: 2.5rem; margin-bottom: 15px; display: block;"></i>
+                Đăng Ký Thành Viên
+            </div>
+            
+            <!-- Alert Messages -->
+            <div th:if="${error}" class="toast-alert toast-error" style="position: static; margin-bottom: 20px; max-width: 100%;">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span th:text="${error}">Đăng ký thất bại!</span>
+            </div>
+
+            <!-- Registration Form -->
+            <form th:action="@{/register}" method="post">
+                <div class="form-group">
+                    <label for="username"><i class="fa-solid fa-user"></i> Tên đăng nhập *</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="Chỉ chứa chữ và số..." required pattern="^[a-zA-Z0-9_]{3,20}$">
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName"><i class="fa-solid fa-id-card"></i> Họ và tên *</label>
+                    <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Nhập họ và tên..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fa-solid fa-envelope"></i> Địa chỉ Email *</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="example@domain.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fa-solid fa-key"></i> Mật khẩu *</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Tối thiểu 6 ký tự..." required minlength="6">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
+                    <i class="fa-solid fa-user-plus"></i> Đăng Ký Tài Khoản
+                </button>
+            </form>
+
+            <div class="modal-toggle-text">
+                Đã có tài khoản? <a th:href="@{/login}"><span>Đăng nhập ngay</span></a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

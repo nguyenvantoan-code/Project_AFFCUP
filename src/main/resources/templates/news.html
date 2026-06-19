@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title='Tin Tức Bóng Đá', activePage='news'">
+<head>
+    <title>Tin Tức Bóng Đá</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h1 class="news-feed-title"><i class="fa-solid fa-newspaper text-primary"></i> Tin Tức Bóng Đá Mới Nhất</h1>
+
+        <!-- Categories Navigation (JS-Free) -->
+        <div class="tournament-selector" style="flex-wrap: wrap; margin-bottom: 30px;">
+            <a th:href="@{/news}" class="tab-btn" th:classappend="${currentCategory == null || currentCategory.isEmpty()} ? 'active'">Tất Cả</a>
+            <a th:href="@{/news(category='Trận đấu')}" class="tab-btn" th:classappend="${currentCategory == 'Trận đấu'} ? 'active'">Trận Đấu</a>
+            <a th:href="@{/news(category='Chuyển nhượng')}" class="tab-btn" th:classappend="${currentCategory == 'Chuyển nhượng'} ? 'active'">Chuyển Nhượng</a>
+            <a th:href="@{/news(category='Phân tích')}" class="tab-btn" th:classappend="${currentCategory == 'Phân tích'} ? 'active'">Phân Tích</a>
+            <a th:href="@{/news(category='Ngoại lề')}" class="tab-btn" th:classappend="${currentCategory == 'Ngoại lề'} ? 'active'">Ngoại Lề</a>
+        </div>
+
+        <!-- News Feed Grid -->
+        <div class="news-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+            <div th:each="article : ${newsList}" class="news-card" th:onclick="|window.location.href='@{/news/{id}(id=${article.id})}'|">
+                <img th:src="${article.thumbnailUrl != null && !article.thumbnailUrl.isEmpty() ? article.thumbnailUrl : 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=600&auto=format&fit=crop'}" 
+                     alt="Thumbnail" 
+                     class="news-thumb"
+                     style="height: 200px;">
+                <div class="news-body">
+                    <span class="news-category" th:text="${article.category}">Category</span>
+                    <h3 class="news-title" th:text="${article.title}" style="font-size: 1.25rem;">Title</h3>
+                    <p class="news-desc" th:text="${article.content}">Truncated content...</p>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px; font-size: 0.8rem; color: var(--text-muted);">
+                        <div class="news-author">
+                            <img th:src="${article.author != null ? 'https://api.dicebear.com/7.x/adventurer/svg?seed=' + article.author.username : 'https://api.dicebear.com/7.x/adventurer/svg?seed=admin'}" alt="Avatar">
+                            <span th:text="${article.author != null ? article.author.fullName : 'Admin'}">Author</span>
+                        </div>
+                        <div style="display: flex; gap: 12px;">
+                            <span><i class="fa-regular fa-eye"></i> <span th:text="${article.viewCount}">0</span></span>
+                            <span><i class="fa-regular fa-calendar"></i> <span th:text="${#temporals.format(article.createdAt, 'dd/MM/yyyy')}">Date</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(newsList)}" class="card text-center text-muted py-5">
+            <i class="fa-solid fa-ban" style="font-size: 3rem; margin-bottom: 15px;"></i>
+            <p>Không tìm thấy bài viết nào trong danh mục này.</p>
+        </div>
+    </div>
+</body>
+</html>

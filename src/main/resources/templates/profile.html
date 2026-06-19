@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title='Hồ Sơ Cá Nhân', activePage=''">
+<head>
+    <title>Hồ Sơ Cá Nhân</title>
+</head>
+<body>
+    <div th:fragment="content" style="max-width: 800px; margin: 0 auto;">
+        <h1 class="news-feed-title" style="margin-bottom: 30px;"><i class="fa-solid fa-id-card text-primary"></i> Hồ Sơ Cá Nhân</h1>
+        
+        <div class="card" style="display: flex; gap: 40px; align-items: center; padding: 40px;">
+            <!-- Avatar Column -->
+            <div style="flex: 0 0 180px; text-align: center;">
+                <img th:src="${user.avatarUrl != null && !user.avatarUrl.isEmpty() ? user.avatarUrl : 'https://api.dicebear.com/7.x/adventurer/svg?seed=' + user.username}" 
+                     alt="User Avatar" 
+                     style="width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--primary); padding: 5px; background: var(--bg-main); box-shadow: var(--shadow);">
+                <div style="margin-top: 15px; font-weight: 700; font-family: var(--font-heading); font-size: 1.1rem; color: var(--secondary);" th:text="${user.role}">USER</div>
+            </div>
+
+            <!-- Details Column -->
+            <div style="flex: 1;">
+                <h2 style="font-family: var(--font-heading); font-size: 2rem; font-weight: 900; margin-bottom: 15px;" th:text="${user.fullName}">Họ và Tên</h2>
+                
+                <div style="display: grid; grid-template-columns: 150px 1fr; gap: 15px; font-size: 0.95rem;">
+                    <span style="color: var(--text-muted); font-weight: 600;"><i class="fa-solid fa-user-tag"></i> Tên đăng nhập:</span>
+                    <span th:text="${user.username}" style="color: var(--text-main); font-weight: 500;">username</span>
+
+                    <span style="color: var(--text-muted); font-weight: 600;"><i class="fa-solid fa-envelope"></i> Email:</span>
+                    <span th:text="${user.email}" style="color: var(--text-main); font-weight: 500;">email@domain.com</span>
+
+                    <span style="color: var(--text-muted); font-weight: 600;"><i class="fa-solid fa-calendar-check"></i> Ngày tham gia:</span>
+                    <span th:text="${#temporals.format(user.createdAt, 'dd/MM/yyyy HH:mm')}" style="color: var(--text-main); font-weight: 500;">11/06/2026</span>
+                </div>
+
+                <div style="margin-top: 30px; display: flex; gap: 15px;">
+                    <a sec:authorize="hasAuthority('ADMIN')" th:href="@{/admin}" class="btn btn-accent">
+                        <i class="fa-solid fa-gauge-high"></i> Vào trang quản trị
+                    </a>
+                    
+                    <form th:action="@{/logout}" method="post" style="display: inline;">
+                        <button type="submit" class="btn btn-secondary">
+                            <i class="fa-solid fa-sign-out-alt"></i> Đăng xuất
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

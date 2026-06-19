@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title='Quản Lý Thành Viên', activePage=''">
+<head>
+    <title>Quản Lý Thành Viên</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <div th:replace="~{admin/sidebar :: adminSidebar('users')}"></div>
+            
+            <!-- Panel Content -->
+            <div class="admin-content-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fa-solid fa-user-gear text-danger"></i> Quản Lý Quyền Thành Viên</h2>
+                </div>
+
+                <div class="table-responsive" style="margin-top: 20px;">
+                    <table class="bongda-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 70px; text-align: center;">ID</th>
+                                <th>Thành Viên</th>
+                                <th>Email</th>
+                                <th>Ngày Tham Gia</th>
+                                <th style="width: 120px; text-align: center;">Quyền Hiện Tại</th>
+                                <th style="width: 180px; text-align: center;">Thay Đổi Quyền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="u : ${users}">
+                                <td style="text-align: center; font-weight: 700; color: var(--text-muted);" th:text="${u.id}">1</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <img th:src="${u.avatarUrl != null && !u.avatarUrl.isEmpty() ? u.avatarUrl : 'https://api.dicebear.com/7.x/adventurer/svg?seed=' + u.username}" 
+                                             alt="Avatar" 
+                                             style="width: 32px; height: 32px; border-radius: 50%; background: var(--bg-main); border: 1.5px solid var(--primary);">
+                                        <div>
+                                            <span th:text="${u.fullName}" style="font-weight: 600; display: block;">Full Name</span>
+                                            <span th:text="${'@' + u.username}" style="font-size: 0.75rem; color: var(--text-muted);">username</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td th:text="${u.email}">email@domain.com</td>
+                                <td th:text="${#temporals.format(u.createdAt, 'dd/MM/yyyy')}">Date</td>
+                                <td style="text-align: center;">
+                                    <span style="font-weight: 700; font-size: 0.8rem; text-transform: uppercase; padding: 2px 8px; border-radius: var(--radius-sm);" 
+                                          th:classappend="${u.role.name() == 'ADMIN'} ? 'text-danger' : 'text-primary'"
+                                          th:text="${u.role}">ROLE</span>
+                                </td>
+                                <td style="text-align: center;">
+                                    <!-- Logged-in admin cannot demote themselves to prevent losing access -->
+                                    <span th:if="${#authentication.name == u.username}" style="font-size: 0.8rem; color: var(--text-muted); font-style: italic;">
+                                        Tài khoản đang đăng nhập
+                                    </span>
+                                    
+                                    <div th:if="${#authentication.name != u.username}">
+                                        <!-- Demote Admin to User -->
+                                        <a th:if="${u.role.name() == 'ADMIN'}" 
+                                           th:href="@{/admin/users/{id}/role(id=${u.id}, role='USER')}" 
+                                           class="btn btn-secondary btn-sm" 
+                                           style="padding: 6px 12px; width: 130px; justify-content: center;"
+                                           onclick="return confirm('Bạn có chắc chắn muốn hạ quyền thành viên này xuống USER?')">
+                                            <i class="fa-solid fa-angle-down text-primary"></i> Hạ xuống USER
+                                        </a>
+                                        
+                                        <!-- Promote User to Admin -->
+                                        <a th:if="${u.role.name() == 'USER'}" 
+                                           th:href="@{/admin/users/{id}/role(id=${u.id}, role='ADMIN')}" 
+                                           class="btn btn-accent btn-sm" 
+                                           style="padding: 6px 12px; width: 130px; justify-content: center;"
+                                           onclick="return confirm('Bạn có chắc chắn muốn phong quyền thành viên này lên ADMIN?')">
+                                            <i class="fa-solid fa-angle-up"></i> Phong lên ADMIN
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

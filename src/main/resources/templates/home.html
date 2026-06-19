@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="layout :: html" th:with="title='Trang Chủ', activePage='home'">
+<head>
+  <title>Trang Chủ - AFF Cup</title>
+</head>
+<body>
+<div th:fragment="content">
+
+  <section class="hero-banner-section mb-5" style="background: linear-gradient(135deg, #d62828 0%, #0b3d91 100%); border-radius: 16px; overflow: hidden;">
+    <div class="container-fluid p-0">
+      <div class="row g-0">
+        <div class="col-lg-8 d-flex align-items-center" style="min-height: 300px;">
+          <div class="p-5 text-white">
+            <h1 class="display-4 fw-bold mb-3">Chào mừng đến AFF Cup</h1>
+            <p class="lead mb-4">Giải đấu bóng đá vô địch Đông Nam Á - Nơi lịch sử được tạo nên bởi những cầu thủ tài năng và những khoảnh khắc không thể quên</p>
+            <a href="#history" class="btn btn-light btn-lg me-3">Khám phá ngay</a>
+            <a th:href="@{/matches}" class="btn btn-outline-light btn-lg">Xem lịch thi đấu</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5" th:if="${latestTournament != null}">
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="alert alert-info border-0" role="alert" style="background: linear-gradient(135deg, rgba(11, 61, 145, 0.1) 0%, rgba(214, 40, 40, 0.1) 100%);">
+          <h5 class="alert-heading mb-2">
+            <i class="fas fa-info-circle"></i> Kỳ giải gần nhất
+          </h5>
+          <p class="mb-0">
+            <strong th:text="${latestTournament.season} + ' - Năm ' + ${latestTournament.year}"></strong><br>
+            <span class="text-muted">Địa điểm: </span><span th:text="${latestTournament.hostCountry}"></span><br>
+            <span class="text-muted">Nhà vô địch: </span>
+            <span class="badge bg-danger" th:text="${latestTournament.championTeam != null ? latestTournament.championTeam.name : 'Chưa xác định'}"></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5" id="history">
+    <div class="mb-4">
+      <h2 class="h2 fw-bold mb-2">
+        <i class="fas fa-trophy me-2" style="color: #d62828;"></i>Lịch sử các kỳ AFF Cup
+      </h2>
+      <p class="text-muted">Khám phá các kỳ giải đấu vô địch Đông Nam Á qua các năm</p>
+    </div>
+
+    <div class="row g-4" th:if="${tournaments != null and tournaments.size() > 0}">
+      <div class="col-md-6 col-lg-4" th:each="t : ${tournaments}" th:if="${t.year != null}">
+        <div class="card border-0 shadow-sm h-100 transition" style="cursor: pointer;">
+          <div style="background: linear-gradient(135deg, #0b3d91 0%, #d62828 100%); height: 100px; display: flex; align-items: center; justify-content: center;">
+            <h3 class="text-white fw-bold mb-0" th:text="${t.year}"></h3>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold" th:text="${t.season}"></h5>
+            <div class="mb-3">
+              <small class="text-muted d-block mb-2">
+                <i class="fas fa-map-marker-alt"></i> Địa điểm
+              </small>
+              <span th:text="${t.hostCountry}"></span>
+            </div>
+
+            <div class="mb-3" th:if="${t.championTeam != null}">
+              <small class="text-muted d-block mb-2">
+                <i class="fas fa-crown"></i> Nhà vô địch
+              </small>
+              <strong class="text-primary" th:text="${t.championTeam.name}"></strong>
+            </div>
+
+            <div class="mb-3" th:if="${t.runnerUpTeam != null}">
+              <small class="text-muted d-block mb-2">
+                <i class="fas fa-silver"></i> Á quân
+              </small>
+              <span class="text-secondary" th:text="${t.runnerUpTeam.name}"></span>
+            </div>
+
+            <div th:if="${t.description != null and t.description != ''}">
+              <small class="text-muted d-block" th:text="${t.description}"></small>
+            </div>
+          </div>
+          <div class="card-footer bg-white border-top-0">
+            <a th:href="@{/matches(tournamentId=${t.id})}" class="btn btn-sm btn-outline-primary w-100">
+              <i class="fas fa-eye"></i> Xem trận đấu
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-warning" th:if="${tournaments == null or tournaments.isEmpty()}">
+      <i class="fas fa-exclamation-triangle"></i> Chưa có dữ liệu về các kỳ giải đấu
+    </div>
+  </section>
+
+  <section class="mb-5" th:if="${latestTournament != null}">
+    <h2 class="h2 fw-bold mb-4">
+      <i class="fas fa-award me-2" style="color: #d62828;"></i>Vinh danh cá nhân - Kỳ giải <span id="selectedTournamentSeason" th:text="${latestTournament.season}"></span>
+    </h2>
+
+    <div class="mb-4" style="display: flex; gap: 10px; flex-wrap: wrap; border-bottom: 2px solid #eee; padding-bottom: 10px;">
+      <button type="button"
+              class="tournament-award-tab btn btn-sm btn-outline-primary"
+              th:each="t : ${tournaments}"
+              th:data-id="${t.id}"
+              th:data-season="${t.season + ' - Năm ' + t.year}"
+              th:classappend="${t.id == latestTournament.id} ? 'active btn-primary text-white'"
+              th:text="${t.season + ' (' + t.year + ')'}">
+        Tournament
+      </button>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-lg-6" id="awardsContainer" th:if="${awards != null}">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white border-bottom" style="border-bottom: 3px solid #d62828 !important;">
+            <h5 class="card-title mb-0 fw-bold">
+              <i class="fas fa-medal me-2"></i>Những vinh danh
+            </h5>
+          </div>
+          <div class="card-body" id="awardsList">
+            <div class="list-group list-group-flush" th:if="${awards.size() > 0}">
+              <div class="list-group-item border-0 px-0 py-3" th:each="a : ${awards}">
+                <div class="row align-items-center">
+                  <div class="col-auto">
+                      <span class="badge" th:classappend="${a.awardType == 'GOLDEN_BOOT' ? 'bg-warning text-dark' : a.awardType == 'BEST_PLAYER' ? 'bg-info' : 'bg-success'}">
+                        <i th:class="${a.awardType == 'GOLDEN_BOOT' ? 'fas fa-shoe-prints' : a.awardType == 'BEST_PLAYER' ? 'fas fa-star' : 'fas fa-trophy'}"></i>
+                        <span th:if="${a.awardType == 'GOLDEN_BOOT'}">Vua phá lưới</span>
+                        <span th:if="${a.awardType == 'BEST_PLAYER'}">Cầu thủ xuất sắc</span>
+                        <span th:if="${a.awardType == 'BEST_GOALKEEPER'}">Thủ môn xuất sắc</span>
+                        <span th:if="${a.awardType == 'BEST_YOUNG_PLAYER'}">Cầu thủ trẻ hay nhất</span>
+                        <span th:if="${a.awardType == 'MVP'}">MVP</span>
+                      </span>
+                  </div>
+                  <div class="col">
+                    <div class="fw-bold" th:text="${a.player != null ? a.player.name : 'N/A'}"></div>
+                    <small class="text-muted" th:text="${a.description}"></small>
+                    <div class="mt-1" th:if="${a.value != null}">
+                      <small class="badge bg-light text-dark" th:text="${'Giá trị: ' + a.value}"></small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="text-muted text-center py-4" th:if="${awards.isEmpty()}">
+              <small><i class="fas fa-info-circle"></i> Chưa có dữ liệu vinh danh</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white border-bottom" style="border-bottom: 3px solid #0b3d91 !important;">
+            <h5 class="card-title mb-0 fw-bold">
+              <i class="fas fa-fire me-2"></i>Top ghi bàn
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="list-group list-group-flush" th:if="${topScorers != null and topScorers.size() > 0}">
+              <div class="list-group-item border-0 px-0 py-3" th:each="p, iterStat : ${topScorers}">
+                <div class="row align-items-center">
+                  <div class="col-auto text-center" style="min-width: 40px;">
+                    <span class="fw-bold fs-5" th:text="${iterStat.count}"></span>
+                  </div>
+                  <div class="col">
+                    <div class="fw-bold" th:text="${p.name}"></div>
+                    <small class="text-muted" th:text="${p.team != null ? p.team.name : 'N/A'}"></small>
+                  </div>
+                  <div class="col-auto text-end">
+                    <span class="badge bg-danger" th:text="${p.goals + ' bàn'}"></span>
+                    <div class="small text-muted" th:if="${p.assists != null}">
+                      <span th:text="${p.assists + ' kiến tạo'}"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="text-muted text-center py-4" th:if="${topScorers == null or topScorers.isEmpty()}">
+              <small><i class="fas fa-info-circle"></i> Chưa có dữ liệu ghi bàn</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script th:inline="javascript">
+    // Lắng nghe sự kiện click trên các tab giải đấu
+    document.querySelectorAll('.tournament-award-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        // Đọc rawId và dùng parseInt với cơ số 10 để ép chặt về kiểu số nguyên, gạt bỏ hoàn toàn đuôi ":1" tai hại
+        const rawId = this.getAttribute('data-id');
+        const tournamentId = parseInt(rawId, 10);
+        const seasonText = this.getAttribute('data-season');
+
+        if (isNaN(tournamentId) || tournamentId <= 0) {
+            console.error("ID giải đấu trích xuất không hợp lệ:", rawId);
+            return;
+        }
+
+        // Cập nhật trạng thái active giao diện cho các nút tab
+        document.querySelectorAll('.tournament-award-tab').forEach(function(t) {
+          t.classList.remove('active', 'btn-primary', 'text-white');
+          t.classList.add('btn-outline-primary');
+        });
+        this.classList.add('active', 'btn-primary', 'text-white');
+        this.classList.remove('btn-outline-primary');
+
+        // Cập nhật tiêu đề năm
+        document.getElementById('selectedTournamentSeason').textContent = seasonText;
+
+        // Gọi hàm tải dữ liệu với ID siêu sạch
+        loadAwards(tournamentId);
+      });
+    });
+
+    /**
+     * Function to load and render awards for a tournament
+     */
+    function loadAwards(tournamentId) {
+        const awardsList = document.getElementById('awardsList');
+        awardsList.innerHTML = '<div class="text-center text-muted py-4"><small>Đang tải dữ liệu vinh danh...</small></div>';
+
+        console.log('Fetching awards for sanitized ID:', tournamentId);
+
+        // Gọi API sử dụng RequestParam hỏi chấm an toàn đã đồng bộ với Backend
+        fetch('/api/awards?tournamentId=' + tournamentId)
+          .then(function(response) {
+            if (!response.ok) {
+              throw new Error('Lỗi phản hồi từ hệ thống, mã lỗi: ' + response.status);
+            }
+            return response.json();
+          })
+          .then(function(awards) {
+            awardsList.innerHTML = '';
+
+            if (awards === null || awards === undefined || awards.length === 0) {
+              awardsList.innerHTML = '<div class="text-muted text-center py-4"><small><i class="fas fa-info-circle"></i> Chưa có dữ liệu vinh danh cho kỳ giải này</small></div>';
+              return;
+            }
+
+            if (Array.isArray(awards)) {
+              const listGroup = document.createElement('div');
+              listGroup.className = 'list-group list-group-flush';
+
+              awards.forEach(function(award, index) {
+                try {
+                  const awardItem = createAwardItem(award);
+                  if (awardItem) {
+                      listGroup.appendChild(awardItem);
+                  }
+                } catch (err) {
+                  console.error('Lỗi khi bóc tách phần tử vinh danh thứ ' + index, err);
+                }
+              });
+
+              awardsList.appendChild(listGroup);
+            }
+          })
+          .catch(function(error) {
+            console.error('Error loading awards:', error);
+            awardsList.innerHTML = '<div class="alert alert-danger small py-2"><strong>Lỗi hệ thống:</strong> ' + error.message + '</div>';
+          });
+    }
+
+     /**
+      * Hàm tạo giao diện phần tử vinh danh động bằng HTML node
+      */
+     function createAwardItem(award) {
+       if (!award) return null;
+
+       const item = document.createElement('div');
+       item.className = 'list-group-item border-0 px-0 py-3';
+
+       let awardTypeClass = 'bg-success';
+       let awardTypeIcon = 'fas fa-trophy';
+       let awardTypeLabel = 'Giải thưởng';
+
+       if (award.awardType === 'GOLDEN_BOOT') {
+         awardTypeClass = 'bg-warning text-dark';
+         awardTypeIcon = 'fas fa-shoe-prints';
+         awardTypeLabel = 'Vua phá lưới';
+       } else if (award.awardType === 'BEST_PLAYER') {
+         awardTypeClass = 'bg-info';
+         awardTypeIcon = 'fas fa-star';
+         awardTypeLabel = 'Cầu thủ xuất sắc';
+       } else if (award.awardType === 'BEST_GOALKEEPER') {
+         awardTypeClass = 'bg-success';
+         awardTypeIcon = 'fas fa-hand-fist';
+         awardTypeLabel = 'Thủ môn xuất sắc';
+       } else if (award.awardType === 'BEST_YOUNG_PLAYER') {
+         awardTypeClass = 'bg-success';
+         awardTypeIcon = 'fas fa-crown';
+         awardTypeLabel = 'Cầu thủ trẻ hay nhất';
+       } else if (award.awardType === 'MVP') {
+         awardTypeClass = 'bg-danger';
+         awardTypeIcon = 'fas fa-bolt';
+         awardTypeLabel = 'MVP';
+       }
+
+       const playerName = award.player && award.player.name ? award.player.name : 'N/A';
+       const description = award.description || '';
+       const value = award.value ? award.value : '';
+
+       item.innerHTML = `
+         <div class="row align-items-center">
+           <div class="col-auto">
+             <span class="badge ${awardTypeClass}">
+               <i class="${awardTypeIcon}"></i>
+               ${awardTypeLabel}
+             </span>
+           </div>
+           <div class="col">
+             <div class="fw-bold">${playerName}</div>
+             <small class="text-muted">${description}</small>
+             ${value ? `<div class="mt-1"><small class="badge bg-light text-dark">Giá trị: ${value}</small></div>` : ''}
+           </div>
+         </div>
+       `;
+
+       return item;
+     }
+  </script>
+
+  <section class="mb-5" th:if="${matches != null and matches.size() > 0}">
+    <h2 class="h2 fw-bold mb-4">
+      <i class="fas fa-futbol me-2" style="color: #d62828;"></i>Trận đấu nổi bật
+    </h2>
+
+    <div class="row g-4">
+      <div class="col-md-6" th:each="m : ${matches}">
+        <div class="card border-0 shadow-sm h-100 transition">
+          <div class="card-body p-4">
+            <div class="mb-3">
+              <small class="badge bg-secondary" th:if="${m.tournament != null}">
+                <i class="fas fa-flag"></i> <span th:text="${m.tournament.season + ' ' + m.tournament.year}"></span>
+              </small>
+            </div>
+
+            <div class="text-muted small mb-3" th:if="${m.matchDate != null}">
+              <i class="fas fa-calendar"></i>
+              <span th:text="${#temporals.format(m.matchDate, 'dd/MM/yyyy HH:mm')}"></span>
+            </div>
+
+            <div class="row align-items-center mb-3">
+              <div class="col-5 text-end">
+                <h6 class="fw-bold mb-0" th:text="${m.homeTeam.name}"></h6>
+              </div>
+
+              <div class="col-2 text-center">
+                <div class="display-6 fw-bold" style="font-size: 1.8rem;">
+                  <span th:text="${m.homeScore}"></span>
+                  <span class="text-muted" style="font-size: 1rem;">-</span>
+                  <span th:text="${m.awayScore}"></span>
+                </div>
+              </div>
+
+              <div class="col-5 text-start">
+                <h6 class="fw-bold mb-0" th:text="${m.awayTeam.name}"></h6>
+              </div>
+            </div>
+
+            <div class="text-muted small mb-3" th:if="${m.stadium != null}">
+              <i class="fas fa-map-pin"></i>
+              <span th:text="${m.stadium}"></span>
+            </div>
+
+            <div>
+              <a th:href="@{/matches/{id}(id=${m.id})}" class="btn btn-sm btn-outline-primary w-100">
+                <i class="fas fa-eye"></i> Xem chi tiết
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section th:if="${matches == null or matches.isEmpty()}">
+    <div class="alert alert-info" role="alert">
+      <i class="fas fa-info-circle"></i> Chưa có trận đấu nổi bật để hiển thị
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

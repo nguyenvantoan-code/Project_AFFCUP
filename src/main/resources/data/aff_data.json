@@ -1,0 +1,631 @@
+[
+  {
+    "teams": [
+      { "name": "Việt Nam", "coach": "Kim Sang-sik", "stadium": "Mỹ Đình", "foundedYear": 1960, "nickname": "Những chiến binh Sao Vàng", "fifaCode": "VIE", "achievements": "Vô địch (2008, 2018)" },
+      { "name": "Thái Lan", "coach": "Masatada Ishii", "stadium": "Rajamangala", "foundedYear": 1915, "nickname": "Voi chiến", "fifaCode": "THA", "achievements": "Vô địch (1996, 2000, 2002, 2014, 2016, 2020, 2022)" },
+      { "name": "Indonesia", "coach": "Shin Tae-yong", "stadium": "Gelora Bung Karno", "foundedYear": 1930, "nickname": "Đội quân Garuda", "fifaCode": "IDN", "achievements": "Á quân (6 lần)" },
+      { "name": "Malaysia", "coach": "Kim Pan-gon", "stadium": "Bukit Jalil", "foundedYear": 1933, "nickname": "Hổ Malaya", "fifaCode": "MAS", "achievements": "Vô địch (2010)" },
+      { "name": "Singapore", "coach": "Tsutomu Ogura", "stadium": "Sân vận động Quốc gia Singapore", "foundedYear": 1892, "nickname": "Những chú sư tử", "fifaCode": "SGP", "achievements": "Vô địch (1998, 2004, 2007, 2012)" },
+      { "name": "Myanmar", "coach": "Michael Feichtenbeiner", "stadium": "Thuwunna", "foundedYear": 1947, "nickname": "Sư tử châu Á", "fifaCode": "MYA", "achievements": "Hạng tư (2004, 2016)" }
+    ],
+    "year": 2024,
+    "host": "Đông Nam Á",
+    "champion": "Việt Nam",
+    "runnerUp": "Thái Lan",
+    "topScorers": [
+      { "name": "Nguyễn Xuân Son", "team": "Việt Nam", "goals": 7 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Việt Nam",
+        "awayTeam": "Thái Lan",
+        "homeScore": 2,
+        "awayScore": 1,
+        "matchDate": "2025-01-02T20:00:00",
+        "stadium": "Việt Trì",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/WaUKj_wGXuU?start=45",
+        "events": [
+          { "minute": 60, "eventType": "GOAL", "team": "Việt Nam", "playerName": "Nguyễn Xuân Son" },
+          { "minute": 74, "eventType": "GOAL", "team": "Việt Nam", "playerName": "Nguyễn Xuân Son" },
+          { "minute": 83, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Chalermsak Aukkee" }
+        ]
+      },
+      {
+        "homeTeam": "Thái Lan",
+        "awayTeam": "Việt Nam",
+        "homeScore": 2,
+        "awayScore": 3,
+        "matchDate": "2025-01-05T20:00:00",
+        "stadium": "Rajamangala",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/ooseD8-Z29I",
+        "events": [
+          { "minute": 8, "eventType": "GOAL", "team": "Việt Nam", "playerName": "Phạm Tuấn Hải", "description": "Mở tỷ số cho Việt Nam" },
+          { "minute": 28, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Ben Davis", "description": "Gỡ hòa 1-1" },
+          { "minute": 64, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Supachok Sarachat", "description": "Nâng tỷ số lên 2-1" },
+          { "minute": 82, "eventType": "OWN_GOAL", "team": "Thái Lan", "playerName": "Pansa Hemviboon phản lưới nhà (OWN_GOAL) từ pha bóng của Tuấn Hải", "description": "Gỡ hòa 2-2" },
+          { "minute": 110, "eventType": "GOAL", "team": "Việt Nam", "playerName": "Hai Long", "description": "Ghi bàn ấn định chiến thắng 3-2" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Việt Nam", "coach": "Park Hang-seo", "stadium": "Mỹ Đình", "foundedYear": 1960, "nickname": "Những chiến binh Sao Vàng", "fifaCode": "VIE", "achievements": "Vô địch (2008, 2018)" },
+      { "name": "Thái Lan", "coach": "Mano Polking", "stadium": "Rajamangala", "foundedYear": 1915, "nickname": "Voi chiến", "fifaCode": "THA", "achievements": "Vô địch (1996, 2000, 2002, 2014, 2016, 2020, 2022)" },
+      { "name": "Indonesia", "coach": "Shin Tae-yong", "stadium": "Gelora Bung Karno", "foundedYear": 1930, "nickname": "Đội quân Garuda", "fifaCode": "IDN", "achievements": "Á quân (6 lần)" },
+      { "name": "Malaysia", "coach": "Tan Cheng Hoe", "stadium": "Bukit Jalil", "foundedYear": 1933, "nickname": "Hổ Malaya", "fifaCode": "MAS", "achievements": "Vô địch (2010)" }
+    ],
+    "year": 2022,
+    "host": "Đông Nam Á",
+    "champion": "Thái Lan",
+    "runnerUp": "Việt Nam",
+    "topScorers": [
+      { "name": "Teerasil Dangda", "team": "Thái Lan", "goals": 6 },
+      { "name": "Nguyễn Tiến Linh", "team": "Việt Nam", "goals": 6 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Việt Nam",
+        "awayTeam": "Thái Lan",
+        "homeScore": 2,
+        "awayScore": 2,
+        "matchDate": "2023-01-13T19:30:00",
+        "stadium": "Mỹ Đình",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/RRX_rR_hwvg",
+        "events": [
+          { "minute": 24, "eventType": "GOAL", "team": "Việt Nam", "playerName": "Nguyễn Tiến Linh" },
+          { "minute": 48, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Poramet Arjvirai" },
+          { "minute": 63, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Sarach Yooyen" },
+          { "minute": 88, "eventType": "GOAL", "team": "Việt Nam", "playerName": "Vũ Văn Thanh" }
+        ]
+      },
+      {
+        "homeTeam": "Thái Lan",
+        "awayTeam": "Việt Nam",
+        "homeScore": 1,
+        "awayScore": 0,
+        "matchDate": "2023-01-16T19:30:00",
+        "stadium": "Thammasat",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/sEfkr9DOVhE",
+        "events": [
+          { "minute": 24, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Theerathon Bunmathan" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Indonesia", "coach": "Simon McMenemy", "stadium": "Gelora Bung Karno", "foundedYear": 1930, "nickname": "Đội quân Garuda", "fifaCode": "IDN", "achievements": "Á quân (6 lần)" },
+      { "name": "Thái Lan", "coach": "Mano Polking", "stadium": "Rajamangala", "foundedYear": 1915, "nickname": "Voi chiến", "fifaCode": "THA", "achievements": "Vô địch (1996, 2000, 2002, 2014, 2016, 2020, 2022)" },
+      { "name": "Singapore", "coach": "Tatsuma Yoshida", "stadium": "Sân vận động Quốc gia Singapore", "foundedYear": 1892, "nickname": "Những chú sư tử", "fifaCode": "SGP", "achievements": "Vô địch (1998, 2004, 2007, 2012)" }
+    ],
+    "year": 2020,
+    "host": "Singapore",
+    "champion": "Thái Lan",
+    "runnerUp": "Indonesia",
+    "topScorers": [
+      { "name": "Teerasil Dangda", "team": "Thái Lan", "goals": 4 },
+      { "name": "Chanathip Songkrasin", "team": "Thái Lan", "goals": 4 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Indonesia",
+        "awayTeam": "Thái Lan",
+        "homeScore": 0,
+        "awayScore": 4,
+        "matchDate": "2021-12-29T19:30:00",
+        "stadium": "SVĐ Quốc gia Singapore",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/SbrtBGKHg1g",
+        "events": [
+          { "minute": 2, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Chanathip Songkrasin" },
+          { "minute": 52, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Chanathip Songkrasin" },
+          { "minute": 67, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Supachok Sarachat" },
+          { "minute": 83, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Bordin Phala" }
+        ]
+      },
+      {
+        "homeTeam": "Thái Lan",
+        "awayTeam": "Indonesia",
+        "homeScore": 2,
+        "awayScore": 2,
+        "matchDate": "2022-01-01T19:30:00",
+        "stadium": "SVĐ Quốc gia Singapore",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/4KyeJBaNTIk",
+        "events": [
+          { "minute": 7, "eventType": "GOAL", "team": "Indonesia", "playerName": "Ricky Kambuaya" },
+          { "minute": 54, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Adisak Kraisorn" },
+          { "minute": 56, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Sarach Yooyen" },
+          { "minute": 80, "eventType": "GOAL", "team": "Indonesia", "playerName": "Egy Maulana Vikri" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Malaysia", "coach": "Asas Azman", "stadium": "Bukit Jalil", "foundedYear": 1933, "nickname": "Hổ Malaya", "fifaCode": "MAS", "achievements": "Vô địch (2010)" },
+      { "name": "Việt Nam", "coach": "Miura Yoshinori", "stadium": "Mỹ Đình", "foundedYear": 1960, "nickname": "Những chiến binh Sao Vàng", "fifaCode": "VIE", "achievements": "Vô địch (2008, 2018)" },
+      { "name": "Thái Lan", "coach": "Srimakha Akathanomchai", "stadium": "Rajamangala", "foundedYear": 1915, "nickname": "Voi chiến", "fifaCode": "THA", "achievements": "Vô địch (1996, 2000, 2002, 2014, 2016, 2020, 2022)" }
+    ],
+    "year": 2018,
+    "host": "Đông Nam Á",
+    "champion": "Việt Nam",
+    "runnerUp": "Malaysia",
+    "topScorers": [
+      { "name": "Adisak Kraisorn", "team": "Thái Lan", "goals": 8 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Malaysia",
+        "awayTeam": "Việt Nam",
+        "homeScore": 2,
+        "awayScore": 2,
+        "matchDate": "2018-12-11T19:45:00",
+        "stadium": "Bukit Jalil",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/xIHq2HOVyXE",
+        "events": [
+          { "minute": 22, "eventType": "GOAL", "team": "Việt Nam", "playerName": "Nguyễn Huy Hùng" },
+          { "minute": 25, "eventType": "GOAL", "team": "Việt Nam", "playerName": "Phạm Đức Huy" },
+          { "minute": 36, "eventType": "GOAL", "team": "Malaysia", "playerName": "Shahrul Saad" },
+          { "minute": 60, "eventType": "GOAL", "team": "Malaysia", "playerName": "Safawi Rasid" }
+        ]
+      },
+      {
+        "homeTeam": "Việt Nam",
+        "awayTeam": "Malaysia",
+        "homeScore": 1,
+        "awayScore": 0,
+        "matchDate": "2018-12-15T19:30:00",
+        "stadium": "Mỹ Đình",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/3aqRIFNRi8Q",
+        "events": [
+          { "minute": 6, "eventType": "GOAL", "team": "Việt Nam", "playerName": "Nguyễn Anh Đức" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Indonesia", "coach": "Benny Doormaal", "stadium": "Gelora Bung Karno", "foundedYear": 1930, "nickname": "Đội quân Garuda", "fifaCode": "IDN", "achievements": "Á quân (6 lần)" },
+      { "name": "Thái Lan", "coach": "Srimakha Akathanomchai", "stadium": "Rajamangala", "foundedYear": 1915, "nickname": "Voi chiến", "fifaCode": "THA", "achievements": "Vô địch (1996, 2000, 2002, 2014, 2016, 2020, 2022)" }
+    ],
+    "year": 2016,
+    "host": "Myanmar / Philippines",
+    "champion": "Thái Lan",
+    "runnerUp": "Indonesia",
+    "topScorers": [
+      { "name": "Teerasil Dangda", "team": "Thái Lan", "goals": 6 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Indonesia",
+        "awayTeam": "Thái Lan",
+        "homeScore": 2,
+        "awayScore": 1,
+        "matchDate": "2016-12-14T19:00:00",
+        "stadium": "Pakansari",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/F81piBB_Dh0",
+        "events": [
+          { "minute": 33, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Teerasil Dangda" },
+          { "minute": 65, "eventType": "GOAL", "team": "Indonesia", "playerName": "Rizky Pora" },
+          { "minute": 70, "eventType": "GOAL", "team": "Indonesia", "playerName": "Hansamu Yama" }
+        ]
+      },
+      {
+        "homeTeam": "Thái Lan",
+        "awayTeam": "Indonesia",
+        "homeScore": 2,
+        "awayScore": 0,
+        "matchDate": "2016-12-17T19:00:00",
+        "stadium": "Rajamangala",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/uI8pLz-7Uk8",
+        "events": [
+          { "minute": 38, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Siroch Chatthong" },
+          { "minute": 47, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Siroch Chatthong" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Thái Lan", "coach": "Srimakha Akathanomchai", "stadium": "Rajamangala", "foundedYear": 1915, "nickname": "Voi chiến", "fifaCode": "THA", "achievements": "Vô địch (1996, 2000, 2002, 2014, 2016, 2020, 2022)" },
+      { "name": "Malaysia", "coach": "Dollah Salleh", "stadium": "Bukit Jalil", "foundedYear": 1933, "nickname": "Hổ Malaya", "fifaCode": "MAS", "achievements": "Vô địch (2010)" }
+    ],
+    "year": 2014,
+    "host": "Singapore / Việt Nam",
+    "champion": "Thái Lan",
+    "runnerUp": "Malaysia",
+    "topScorers": [
+      { "name": "Safiq Rahim", "team": "Malaysia", "goals": 6 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Thái Lan",
+        "awayTeam": "Malaysia",
+        "homeScore": 2,
+        "awayScore": 0,
+        "matchDate": "2014-12-17T19:00:00",
+        "stadium": "Rajamangala",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/LgD_0NfhFmw",
+        "events": [
+          { "minute": 72, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Charyl Chappuis" },
+          { "minute": 86, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Kroekrit Thaweekarn" }
+        ]
+      },
+      {
+        "homeTeam": "Malaysia",
+        "awayTeam": "Thái Lan",
+        "homeScore": 3,
+        "awayScore": 2,
+        "matchDate": "2014-12-20T20:00:00",
+        "stadium": "Bukit Jalil",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/BwVWGe4SS0s",
+        "events": [
+          { "minute": 7, "eventType": "GOAL", "team": "Malaysia", "playerName": "Safiq Rahim" },
+          { "minute": 45, "eventType": "GOAL", "team": "Malaysia", "playerName": "Indra Putra" },
+          { "minute": 58, "eventType": "GOAL", "team": "Malaysia", "playerName": "Safiq Rahim" },
+          { "minute": 82, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Charyl Chappuis" },
+          { "minute": 87, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Chanathip Songkrasin" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Singapore", "coach": "Radovan Milutin", "stadium": "Sân vận động Quốc gia Singapore", "foundedYear": 1892, "nickname": "Những chú sư tử", "fifaCode": "SGP", "achievements": "Vô địch (1998, 2004, 2007, 2012)" },
+      { "name": "Thái Lan", "coach": "Santisuk Taechaiya", "stadium": "Rajamangala", "foundedYear": 1915, "nickname": "Voi chiến", "fifaCode": "THA", "achievements": "Vô địch (1996, 2000, 2002, 2014, 2016, 2020, 2022)" }
+    ],
+    "year": 2012,
+    "host": "Malaysia / Thái Lan",
+    "champion": "Singapore",
+    "runnerUp": "Thái Lan",
+    "topScorers": [
+      { "name": "Teerasil Dangda", "team": "Thái Lan", "goals": 5 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Singapore",
+        "awayTeam": "Thái Lan",
+        "homeScore": 3,
+        "awayScore": 1,
+        "matchDate": "2012-12-19T20:00:00",
+        "stadium": "Jalan Besar",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/ZNn9dmkEw2A",
+        "events": [
+          { "minute": 10, "eventType": "GOAL", "team": "Singapore", "playerName": "Fahrudin Mustafic" },
+          { "minute": 59, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Adul Lahsoh" },
+          { "minute": 62, "eventType": "GOAL", "team": "Singapore", "playerName": "Khairul Amri" },
+          { "minute": 90, "eventType": "GOAL", "team": "Singapore", "playerName": "Baihakki Khaizan" }
+        ]
+      },
+      {
+        "homeTeam": "Thái Lan",
+        "awayTeam": "Singapore",
+        "homeScore": 1,
+        "awayScore": 0,
+        "matchDate": "2012-12-22T19:00:00",
+        "stadium": "Supachalasai",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/Isoa11LEVFw",
+        "events": [
+          { "minute": 45, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Kirati Keawsombat" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Malaysia", "coach": "Jill Ellis", "stadium": "Bukit Jalil", "foundedYear": 1933, "nickname": "Hổ Malaya", "fifaCode": "MAS", "achievements": "Vô địch (2010)" },
+      { "name": "Indonesia", "coach": "Bima Sakti", "stadium": "Gelora Bung Karno", "foundedYear": 1930, "nickname": "Đội quân Garuda", "fifaCode": "IDN", "achievements": "Á quân (6 lần)" }
+    ],
+    "year": 2010,
+    "host": "Indonesia / Việt Nam",
+    "champion": "Malaysia",
+    "runnerUp": "Indonesia",
+    "topScorers": [
+      { "name": "Safee Sali", "team": "Malaysia", "goals": 5 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Malaysia",
+        "awayTeam": "Indonesia",
+        "homeScore": 3,
+        "awayScore": 0,
+        "matchDate": "2010-12-26T20:00:00",
+        "stadium": "Bukit Jalil",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/r8QyRv2VZ1g",
+        "events": [
+          { "minute": 61, "eventType": "GOAL", "team": "Malaysia", "playerName": "Safee Sali" },
+          { "minute": 68, "eventType": "GOAL", "team": "Malaysia", "playerName": "Ashaari Shamsuddin" },
+          { "minute": 72, "eventType": "GOAL", "team": "Malaysia", "playerName": "Safee Sali" }
+        ]
+      },
+      {
+        "homeTeam": "Indonesia",
+        "awayTeam": "Malaysia",
+        "homeScore": 2,
+        "awayScore": 1,
+        "matchDate": "2010-12-29T19:00:00",
+        "stadium": "Gelora Bung Karno",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/p1Gz1d9vHFU",
+        "events": [
+          { "minute": 54, "eventType": "GOAL", "team": "Malaysia", "playerName": "Safee Sali" },
+          { "minute": 72, "eventType": "GOAL", "team": "Indonesia", "playerName": "Mohammad Nasuha" },
+          { "minute": 87, "eventType": "GOAL", "team": "Indonesia", "playerName": "Muhammad Ridwan" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Việt Nam", "coach": "Gert Jan Verbeek", "stadium": "Mỹ Đình", "foundedYear": 1960, "nickname": "Những chiến binh Sao Vàng", "fifaCode": "VIE", "achievements": "Vô địch (2008, 2018)" },
+      { "name": "Thái Lan", "coach": "Sirisak Yodyardthai", "stadium": "Rajamangala", "foundedYear": 1915, "nickname": "Voi chiến", "fifaCode": "THA", "achievements": "Vô địch (1996, 2000, 2002, 2014, 2016, 2020, 2022)" },
+      { "name": "Singapore", "coach": "Raddy Avramovic", "stadium": "Sân vận động Quốc gia Singapore", "foundedYear": 1892, "nickname": "Những chú sư tử", "fifaCode": "SGP", "achievements": "Vô địch (1998, 2004, 2007, 2012)" }
+    ],
+    "year": 2008,
+    "host": "Indonesia / Thái Lan",
+    "champion": "Việt Nam",
+    "runnerUp": "Thái Lan",
+    "topScorers": [
+      { "name": "Budi Sudarsono", "team": "Indonesia", "goals": 4 },
+      { "name": "Agu Casmir", "team": "Singapore", "goals": 4 },
+      { "name": "Teerasil Dangda", "team": "Thái Lan", "goals": 4 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Thái Lan",
+        "awayTeam": "Việt Nam",
+        "homeScore": 1,
+        "awayScore": 2,
+        "matchDate": "2008-12-24T19:00:00",
+        "stadium": "Rajamangala",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/gcZzqwvaogs",
+        "events": [
+          { "minute": 40, "eventType": "GOAL", "team": "Việt Nam", "playerName": "Nguyễn Vũ Phong" },
+          { "minute": 42, "eventType": "GOAL", "team": "Việt Nam", "playerName": "Lê Công Vinh" },
+          { "minute": 75, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Ronnachai Sayomchai" }
+        ]
+      },
+      {
+        "homeTeam": "Việt Nam",
+        "awayTeam": "Thái Lan",
+        "homeScore": 1,
+        "awayScore": 1,
+        "matchDate": "2008-12-28T19:00:00",
+        "stadium": "Mỹ Đình",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/HP5P3pnzPyg",
+        "events": [
+          { "minute": 21, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Teerasil Dangda" },
+          { "minute": 90, "eventType": "GOAL", "team": "Việt Nam", "playerName": "Lê Công Vinh" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Singapore", "coach": "Zeljko Petrovic", "stadium": "Sân vận động Quốc gia Singapore", "foundedYear": 1892, "nickname": "Những chú sư tử", "fifaCode": "SGP", "achievements": "Vô địch (1998, 2004, 2007, 2012)" },
+      { "name": "Thái Lan", "coach": "Pote Karnasuta", "stadium": "Rajamangala", "foundedYear": 1915, "nickname": "Voi chiến", "fifaCode": "THA", "achievements": "Vô địch (1996, 2000, 2002, 2014, 2016, 2020, 2022)" }
+    ],
+    "year": 2007,
+    "host": "Singapore / Thái Lan",
+    "champion": "Singapore",
+    "runnerUp": "Thái Lan",
+    "topScorers": [
+      { "name": "Noh Alam Shah", "team": "Singapore", "goals": 10 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Singapore",
+        "awayTeam": "Thái Lan",
+        "homeScore": 2,
+        "awayScore": 1,
+        "matchDate": "2007-01-31T20:00:00",
+        "stadium": "SVĐ Quốc gia Singapore",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/TaBLngnCzI0",
+        "events": [
+          { "minute": 17, "eventType": "GOAL", "team": "Singapore", "playerName": "Noh Alam Shah" },
+          { "minute": 50, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Pipat Thonkanya" },
+          { "minute": 83, "eventType": "GOAL", "team": "Singapore", "playerName": "Fahrudin Mustafic" }
+        ]
+      },
+      {
+        "homeTeam": "Thái Lan",
+        "awayTeam": "Singapore",
+        "homeScore": 1,
+        "awayScore": 1,
+        "matchDate": "2007-02-04T19:00:00",
+        "stadium": "Supachalasai",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/m2EwOioXXtg",
+        "events": [
+          { "minute": 37, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Pipat Thonkanya" },
+          { "minute": 81, "eventType": "GOAL", "team": "Singapore", "playerName": "Khairul Amri" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Indonesia", "coach": "Peter Willems", "stadium": "Gelora Bung Karno", "foundedYear": 1930, "nickname": "Đội quân Garuda", "fifaCode": "IDN", "achievements": "Á quân (6 lần)" },
+      { "name": "Singapore", "coach": "Raddy Avramovic", "stadium": "Sân vận động Quốc gia Singapore", "foundedYear": 1892, "nickname": "Những chú sư tử", "fifaCode": "SGP", "achievements": "Vô địch (1998, 2004, 2007, 2012)" }
+    ],
+    "year": 2004,
+    "host": "Malaysia / Việt Nam",
+    "champion": "Singapore",
+    "runnerUp": "Indonesia",
+    "topScorers": [
+      { "name": "Ilham Jaya Kesuma", "team": "Indonesia", "goals": 7 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Indonesia",
+        "awayTeam": "Singapore",
+        "homeScore": 1,
+        "awayScore": 3,
+        "matchDate": "2005-01-08T19:45:00",
+        "stadium": "Gelora Bung Karno",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/F--P391ueeE",
+        "events": [
+          { "minute": 3, "eventType": "GOAL", "team": "Singapore", "playerName": "Daniel Bennett" },
+          { "minute": 39, "eventType": "GOAL", "team": "Singapore", "playerName": "Khairul Amri" },
+          { "minute": 69, "eventType": "GOAL", "team": "Singapore", "playerName": "Agu Casmir" },
+          { "minute": 90, "eventType": "GOAL", "team": "Indonesia", "playerName": "Mahyadi Panggabean" }
+        ]
+      },
+      {
+        "homeTeam": "Singapore",
+        "awayTeam": "Indonesia",
+        "homeScore": 2,
+        "awayScore": 1,
+        "matchDate": "2005-01-16T20:00:00",
+        "stadium": "SVĐ Quốc gia Singapore",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/L5wsY3vF5kU",
+        "events": [
+          { "minute": 6, "eventType": "GOAL", "team": "Singapore", "playerName": "Indra Sahdan" },
+          { "minute": 41, "eventType": "GOAL", "team": "Singapore", "playerName": "Agu Casmir" },
+          { "minute": 77, "eventType": "GOAL", "team": "Indonesia", "playerName": "Elie Aiboy" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Indonesia", "coach": "Bima Sakti", "stadium": "Gelora Bung Karno", "foundedYear": 1930 },
+      { "name": "Thái Lan", "coach": "Winfried Schäfer", "stadium": "Rajamangala", "foundedYear": 1915 }
+    ],
+    "year": 2002,
+    "host": "Indonesia / Singapore",
+    "champion": "Thái Lan",
+    "runnerUp": "Indonesia",
+    "topScorers": [
+      { "name": "Bambang Pamungkas", "team": "Indonesia", "goals": 8 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Indonesia",
+        "awayTeam": "Thái Lan",
+        "homeScore": 2,
+        "awayScore": 2,
+        "matchDate": "2002-12-29T19:00:00",
+        "stadium": "Gelora Bung Karno",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/NadwHmP9dDY",
+        "events": [
+          { "minute": 14, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Chukiat Noosarung" },
+          { "minute": 20, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Therdsak Chaiman" },
+          { "minute": 46, "eventType": "GOAL", "team": "Indonesia", "playerName": "Yaris Riyadi" },
+          { "minute": 79, "eventType": "GOAL", "team": "Indonesia", "playerName": "Gendut Doni" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Thái Lan", "coach": "Chula Samart", "stadium": "Rajamangala", "foundedYear": 1915 },
+      { "name": "Indonesia", "coach": "Budi Utomo", "stadium": "Gelora Bung Karno", "foundedYear": 1930 }
+    ],
+    "year": 2000,
+    "host": "Thái Lan",
+    "champion": "Thái Lan",
+    "runnerUp": "Indonesia",
+    "topScorers": [
+      { "name": "Gendut Doni Christiawan", "team": "Indonesia", "goals": 5 },
+      { "name": "Worrawoot Srimaka", "team": "Thái Lan", "goals": 5 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Thái Lan",
+        "awayTeam": "Indonesia",
+        "homeScore": 4,
+        "awayScore": 1,
+        "matchDate": "2000-11-18T19:00:00",
+        "stadium": "Rajamangala",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/IHQ0i7Ceppo",
+        "events": [
+          { "minute": 14, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Worrawoot Srimaka" },
+          { "minute": 18, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Worrawoot Srimaka" },
+          { "minute": 20, "eventType": "GOAL", "team": "Indonesia", "playerName": "Uston Nawawi" },
+          { "minute": 32, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Worrawoot Srimaka" },
+          { "minute": 65, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Anurak Srikerd" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Việt Nam", "coach": "Grégory Coupet", "stadium": "Mỹ Đình", "foundedYear": 1960 },
+      { "name": "Singapore", "coach": "Tan Cheng Hoe", "stadium": "Sân vận động Quốc gia Singapore", "foundedYear": 1892 },
+      { "name": "Myanmar", "coach": "Lê Huỳnh", "stadium": "Thuwunna", "foundedYear": 1947 }
+    ],
+    "year": 1998,
+    "host": "Việt Nam",
+    "champion": "Singapore",
+    "runnerUp": "Việt Nam",
+    "topScorers": [
+      { "name": "Myo Hlaing Win", "team": "Myanmar", "goals": 4 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Việt Nam",
+        "awayTeam": "Singapore",
+        "homeScore": 0,
+        "awayScore": 1,
+        "matchDate": "1998-09-05T19:00:00",
+        "stadium": "Hàng Đẫy",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/Er2noxBEAw4",
+        "events": [
+          { "minute": 65, "eventType": "GOAL", "team": "Singapore", "playerName": "Sasikumar" }
+        ]
+      }
+    ]
+  },
+  {
+    "teams": [
+      { "name": "Thái Lan", "coach": "Charnvit Thamsatchanan", "stadium": "Rajamangala", "foundedYear": 1915 },
+      { "name": "Malaysia", "coach": "Dollah Salleh", "stadium": "Bukit Jalil", "foundedYear": 1933 }
+    ],
+    "year": 1996,
+    "host": "Singapore",
+    "champion": "Thái Lan",
+    "runnerUp": "Malaysia",
+    "topScorers": [
+      { "name": "Netipong Srithong-in", "team": "Thái Lan", "goals": 7 }
+    ],
+    "matches": [
+      {
+        "homeTeam": "Thái Lan",
+        "awayTeam": "Malaysia",
+        "homeScore": 1,
+        "awayScore": 0,
+        "matchDate": "1996-09-15T20:00:00",
+        "stadium": "SVĐ Quốc gia Singapore",
+        "status": "FINISHED",
+        "highlightUrl": "https://www.youtube.com/embed/cilC0Jq9iuU",
+        "events": [
+          { "minute": 9, "eventType": "GOAL", "team": "Thái Lan", "playerName": "Kiatisuk Senamuang" }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title=${tournament.id != null ? 'Sửa Giải Đấu' : 'Thêm Giải Đấu'}, activePage=''">
+<head>
+    <title th:text="${tournament.id != null ? 'Sửa Giải Đấu' : 'Thêm Giải Đấu'}">Form Giải Đấu</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <div th:replace="~{admin/sidebar :: adminSidebar('tournaments')}"></div>
+            
+            <!-- Panel Content -->
+            <div class="admin-content-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <i class="fa-solid fa-trophy text-secondary"></i> 
+                        <span th:text="${tournament.id != null ? 'Cập Nhật Giải Đấu' : 'Thêm Giải Đấu Mới'}">Form</span>
+                    </h2>
+                    <a th:href="@{/admin/tournaments}" class="btn btn-secondary btn-sm">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+
+                <!-- Tournament Form -->
+                <form th:action="@{/admin/tournaments/save}" method="post" class="admin-form" style="margin-top: 25px;">
+                    <!-- Hidden ID input for update -->
+                    <input type="hidden" name="id" th:value="${tournament.id}">
+
+                    <div class="form-group">
+                        <label for="name">Tên giải đấu *</label>
+                        <input type="text" id="name" name="name" class="form-control" 
+                               th:value="${tournament.name}" placeholder="Ví dụ: Ngoại Hạng Anh, Serie A..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="season">Mùa giải *</label>
+                        <input type="text" id="season" name="season" class="form-control" 
+                               th:value="${tournament.season}" placeholder="Ví dụ: 2026/27, 2026..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="logoUrl">Đường dẫn ảnh Logo (URL)</label>
+                        <input type="url" id="logoUrl" name="logoUrl" class="form-control" 
+                               th:value="${tournament.logoUrl}" placeholder="https://example.com/logo.png">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Mô tả giải đấu</label>
+                        <textarea id="description" name="description" class="form-control" rows="4" 
+                                  placeholder="Nhập mô tả ngắn về giải đấu..." th:text="${tournament.description}"></textarea>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-floppy-disk"></i> Lưu Giải Đấu
+                        </button>
+                        <a th:href="@{/admin/tournaments}" class="btn btn-secondary">Hủy bỏ</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

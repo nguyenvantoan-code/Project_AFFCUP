@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title='Quản Lý Trận Đấu', activePage=''">
+<head>
+    <title>Quản Lý Trận Đấu</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <div th:replace="~{admin/sidebar :: adminSidebar('matches')}"></div>
+            
+            <!-- Panel Content -->
+            <div class="admin-content-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fa-solid fa-calendar-days text-success"></i> Quản Lý Trận Đấu</h2>
+                    <a th:href="@{/admin/matches/new}" class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-plus"></i> Tạo Trận Đấu Mới
+                    </a>
+                </div>
+
+                <div class="table-responsive" style="margin-top: 20px;">
+                    <table class="bongda-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px; text-align: center;">ID</th>
+                                <th>Thời Gian</th>
+                                <th>Giải Đấu / Vòng</th>
+                                <th style="text-align: right; width: 180px;">Đội Nhà</th>
+                                <th style="text-align: center; width: 90px;">Tỷ Số</th>
+                                <th style="text-align: left; width: 180px;">Đội Khách</th>
+                                <th style="width: 110px; text-align: center;">Trạng Thái</th>
+                                <th style="width: 170px; text-align: center;">Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="m : ${matches}">
+                                <td style="text-align: center; font-weight: 700; color: var(--text-muted);" th:text="${m.id}">1</td>
+                                <td th:text="${#temporals.format(m.matchDate, 'HH:mm dd/MM/yyyy')}" style="font-size: 0.85rem;">18:00 11/06/2026</td>
+                                <td>
+                                    <span th:text="${m.tournament != null ? m.tournament.name : 'Giao hữu'}" style="font-weight: 600; display: block;">Tournament</span>
+                                    <span th:text="${m.round != null && !m.round.isEmpty() ? m.round : '-'}" style="font-size: 0.75rem; color: var(--text-muted);">Vòng đấu</span>
+                                </td>
+                                <td style="text-align: right;">
+                                    <span th:text="${m.homeTeam.name}" style="font-weight: 600; margin-right: 8px;">Home</span>
+                                    <img th:src="${m.homeTeam.logoUrl != null && !m.homeTeam.logoUrl.isEmpty() ? m.homeTeam.logoUrl : 'https://api.dicebear.com/7.x/initials/svg?seed=' + m.homeTeam.name}" 
+                                         alt="Home Logo" style="width: 24px; height: 24px; object-fit: contain; vertical-align: middle;">
+                                </td>
+                                <td style="text-align: center; font-weight: 800; font-family: var(--font-heading); font-size: 1.15rem; letter-spacing: 2px;"
+                                    th:text="${m.status.name() == 'UPCOMING' ? 'vs' : m.homeScore + '-' + m.awayScore}">0-0</td>
+                                <td style="text-align: left;">
+                                    <img th:src="${m.awayTeam.logoUrl != null && !m.awayTeam.logoUrl.isEmpty() ? m.awayTeam.logoUrl : 'https://api.dicebear.com/7.x/initials/svg?seed=' + m.awayTeam.name}" 
+                                         alt="Away Logo" style="width: 24px; height: 24px; object-fit: contain; vertical-align: middle; margin-right: 8px;">
+                                    <span th:text="${m.awayTeam.name}" style="font-weight: 600;">Away</span>
+                                </td>
+                                <td style="text-align: center;">
+                                    <span class="match-status-badge" 
+                                          th:classappend="${m.status.name() == 'LIVE' ? 'live' : (m.status.name() == 'FINISHED' ? 'finished' : 'upcoming')}"
+                                          th:text="${m.status.name() == 'LIVE' ? 'LIVE' : (m.status.name() == 'FINISHED' ? 'KẾT THÚC' : 'SẮP ĐÁ')}">STATUS</span>
+                                </td>
+                                <td style="text-align: center;">
+                                    <a th:href="@{/admin/matches/{id}/edit(id=${m.id})}" class="btn btn-secondary btn-sm" style="padding: 6px 10px; margin-right: 3px;">
+                                        <i class="fa-solid fa-pen-to-square text-primary"></i> Sửa
+                                    </a>
+                                    <a th:href="@{/admin/matches/{id}/delete(id=${m.id})}" 
+                                       class="btn btn-danger btn-sm" 
+                                       style="padding: 6px 10px;"
+                                       onclick="return confirm('Bạn có chắc chắn muốn xóa trận đấu này?')">
+                                        <i class="fa-solid fa-trash-can"></i> Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(matches)}">
+                                <td colspan="8" class="text-center text-muted py-4">Chưa có trận đấu nào được ghi nhận.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

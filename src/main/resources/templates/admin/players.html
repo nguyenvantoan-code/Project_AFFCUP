@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title='Quản Lý Cầu Thủ', activePage=''">
+<head>
+    <title>Quản Lý Cầu Thủ</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <div th:replace="~{admin/sidebar :: adminSidebar('players')}"></div>
+            
+            <!-- Panel Content -->
+            <div class="admin-content-panel" style="padding-left: 20px; padding-right: 20px;">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fa-solid fa-users text-info"></i> Quản Lý Cầu Thủ</h2>
+                    <a th:href="@{/admin/players/new}" class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-plus"></i> Thêm Cầu Thủ
+                    </a>
+                </div>
+
+                <div class="table-responsive" style="margin-top: 20px;">
+                    <table class="bongda-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px; text-align: center;">ID</th>
+                                <th>Cầu Thủ</th>
+                                <th>CLB hiện tại</th>
+                                <th style="width: 80px; text-align: center;">Vị Trí</th>
+                                <th style="width: 80px; text-align: center;">Số áo</th>
+                                <th style="width: 60px; text-align: center;">Bàn</th>
+                                <th style="width: 60px; text-align: center;">K.Tạo</th>
+                                <th style="width: 60px; text-align: center; color: #ca8a04;">Vàng</th>
+                                <th style="width: 60px; text-align: center; color: var(--danger);">Đỏ</th>
+                                <th style="width: 170px; text-align: center;">Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="p : ${players}">
+                                <td style="text-align: center; font-weight: 700; color: var(--text-muted);" th:text="${p.id}">1</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <img th:src="${p.photoUrl != null && !p.photoUrl.isEmpty() ? p.photoUrl : 'https://api.dicebear.com/7.x/bottts/svg?seed=' + p.name}" 
+                                             alt="Photo" 
+                                             style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: rgba(255,255,255,0.03);">
+                                        <div>
+                                            <span th:text="${p.name}" style="font-weight: 600; display: block;">Player Name</span>
+                                            <span th:text="${p.nationality}" style="font-size: 0.75rem; color: var(--text-muted);">Quốc tịch</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td th:text="${p.team != null ? p.team.name : 'Tự do'}" style="font-weight: 500;">Manchester United</td>
+                                <td style="text-align: center;">
+                                    <span class="player-pos-badge" th:classappend="${p.position.name()}" th:text="${p.position}">FWD</span>
+                                </td>
+                                <td style="text-align: center; font-weight: 800; color: var(--secondary);" th:text="${p.jerseyNumber != null ? p.jerseyNumber : '-'}">10</td>
+                                <td style="text-align: center; font-weight: 600;" th:text="${p.goals}">0</td>
+                                <td style="text-align: center; font-weight: 600;" th:text="${p.assists}">0</td>
+                                <td style="text-align: center; font-weight: 600; color: #ca8a04;" th:text="${p.yellowCards}">0</td>
+                                <td style="text-align: center; font-weight: 600; color: var(--danger);" th:text="${p.redCards}">0</td>
+                                <td style="text-align: center;">
+                                    <a th:href="@{/admin/players/{id}/edit(id=${p.id})}" class="btn btn-secondary btn-sm" style="padding: 6px 10px; margin-right: 3px;">
+                                        <i class="fa-solid fa-pen-to-square text-primary"></i> Sửa
+                                    </a>
+                                    <a th:href="@{/admin/players/{id}/delete(id=${p.id})}" 
+                                       class="btn btn-danger btn-sm" 
+                                       style="padding: 6px 10px;"
+                                       onclick="return confirm('Bạn có chắc chắn muốn xóa cầu thủ này?')">
+                                        <i class="fa-solid fa-trash-can"></i> Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(players)}">
+                                <td colspan="10" class="text-center text-muted py-4">Chưa có cầu thủ nào được lưu trong hệ thống.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

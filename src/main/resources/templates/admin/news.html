@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title='Quản Lý Tin Tức', activePage=''">
+<head>
+    <title>Quản Lý Tin Tức</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <div th:replace="~{admin/sidebar :: adminSidebar('news')}"></div>
+            
+            <!-- Panel Content -->
+            <div class="admin-content-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fa-solid fa-newspaper text-warning"></i> Quản Lý Tin Tức</h2>
+                    <a th:href="@{/admin/news/new}" class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-plus"></i> Viết Tin Mới
+                    </a>
+                </div>
+
+                <div class="table-responsive" style="margin-top: 20px;">
+                    <table class="bongda-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px; text-align: center;">ID</th>
+                                <th>Bài Viết</th>
+                                <th>Danh Mục</th>
+                                <th>Tác Giả</th>
+                                <th style="width: 80px; text-align: center;">Lượt Xem</th>
+                                <th>Ngày Viết</th>
+                                <th style="width: 170px; text-align: center;">Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="n : ${newsList}">
+                                <td style="text-align: center; font-weight: 700; color: var(--text-muted);" th:text="${n.id}">1</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 12px; max-width: 320px;">
+                                        <img th:src="${n.thumbnailUrl != null && !n.thumbnailUrl.isEmpty() ? n.thumbnailUrl : 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=200&auto=format&fit=crop'}" 
+                                             alt="Thumb" 
+                                             style="width: 45px; height: 35px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                                        <a th:href="@{/news/{id}(id=${n.id})}" target="_blank" style="font-weight: 600; color: var(--text-main); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.9rem;" th:text="${n.title}">Title</a>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--secondary); text-transform: uppercase;" th:text="${n.category}">Category</span>
+                                </td>
+                                <td th:text="${n.author != null ? n.author.fullName : 'Admin'}">Author</td>
+                                <td style="text-align: center; font-weight: 600;" th:text="${n.viewCount}">0</td>
+                                <td th:text="${#temporals.format(n.createdAt, 'dd/MM/yyyy')}" style="font-size: 0.85rem;">Date</td>
+                                <td style="text-align: center;">
+                                    <a th:href="@{/admin/news/{id}/edit(id=${n.id})}" class="btn btn-secondary btn-sm" style="padding: 6px 10px; margin-right: 3px;">
+                                        <i class="fa-solid fa-pen-to-square text-primary"></i> Sửa
+                                    </a>
+                                    <a th:href="@{/admin/news/{id}/delete(id=${n.id})}" 
+                                       class="btn btn-danger btn-sm" 
+                                       style="padding: 6px 10px;"
+                                       onclick="return confirm('Bạn có chắc chắn muốn xóa bài viết này?')">
+                                        <i class="fa-solid fa-trash-can"></i> Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(newsList)}">
+                                <td colspan="7" class="text-center text-muted py-4">Chưa có bài viết nào được đăng tải.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

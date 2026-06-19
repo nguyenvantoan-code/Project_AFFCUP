@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title='Quản Lý Đội Bóng', activePage=''">
+<head>
+    <title>Quản Lý Đội Bóng</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <div th:replace="~{admin/sidebar :: adminSidebar('teams')}"></div>
+            
+            <!-- Panel Content -->
+            <div class="admin-content-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fa-solid fa-shield-halved text-primary"></i> Quản Lý Đội Bóng</h2>
+                    <a th:href="@{/admin/teams/new}" class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-plus"></i> Thêm Đội Bóng
+                    </a>
+                </div>
+
+                <div class="table-responsive" style="margin-top: 20px;">
+                    <table class="bongda-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 70px; text-align: center;">ID</th>
+                                <th>Câu Lạc Bộ</th>
+                                <th style="width: 100px; text-align: center;">Mã Viết Tắt</th>
+                                <th>Giải Đấu</th>
+                                <th>Sân Nhà</th>
+                                <th>Huấn Luyện Viên</th>
+                                <th style="width: 180px; text-align: center;">Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="t : ${teams}">
+                                <td style="text-align: center; font-weight: 700; color: var(--text-muted);" th:text="${t.id}">1</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <img th:src="${t.logoUrl != null && !t.logoUrl.isEmpty() ? t.logoUrl : 'https://api.dicebear.com/7.x/initials/svg?seed=' + t.name}" 
+                                             alt="Logo" 
+                                             style="width: 30px; height: 30px; object-fit: contain;">
+                                        <span th:text="${t.name}" style="font-weight: 600;">Team Name</span>
+                                    </div>
+                                </td>
+                                <td style="text-align: center; font-weight: 700; color: var(--secondary);" th:text="${t.shortName != null ? t.shortName : '-'}">SHORT</td>
+                                <td th:text="${t.tournament != null ? t.tournament.name : 'Giao hữu'}" style="font-weight: 500;">Tournament</td>
+                                <td th:text="${t.stadium != null && !t.stadium.isEmpty() ? t.stadium : '-'}">Stadium</td>
+                                <td th:text="${t.coach != null && !t.coach.isEmpty() ? t.coach : '-'}">Coach</td>
+                                <td style="text-align: center;">
+                                    <a th:href="@{/admin/teams/{id}/edit(id=${t.id})}" class="btn btn-secondary btn-sm" style="padding: 6px 12px; margin-right: 5px;">
+                                        <i class="fa-solid fa-pen-to-square text-primary"></i> Sửa
+                                    </a>
+                                    <a th:href="@{/admin/teams/{id}/delete(id=${t.id})}" 
+                                       class="btn btn-danger btn-sm" 
+                                       style="padding: 6px 12px;"
+                                       onclick="return confirm('Bạn có chắc chắn muốn xóa câu lạc bộ này? Thao tác này cũng sẽ xóa lịch sử liên quan đến các cầu thủ của CLB!')">
+                                        <i class="fa-solid fa-trash-can"></i> Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(teams)}">
+                                <td colspan="7" class="text-center text-muted py-4">Chưa có câu lạc bộ nào được lưu trong hệ thống.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

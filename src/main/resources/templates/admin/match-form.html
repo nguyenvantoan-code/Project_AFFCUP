@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title=${match.id != null ? 'Sửa Trận Đấu' : 'Tạo Trận Đấu'}, activePage=''">
+<head>
+    <title th:text="${match.id != null ? 'Sửa Trận Đấu' : 'Tạo Trận Đấu'}">Form Trận Đấu</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <div th:replace="~{admin/sidebar :: adminSidebar('matches')}"></div>
+            
+            <!-- Panel Content -->
+            <div class="admin-content-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <i class="fa-solid fa-calendar-days text-success"></i> 
+                        <span th:text="${match.id != null ? 'Cập Nhật Trận Đấu' : 'Tạo Trận Đấu Mới'}">Form</span>
+                    </h2>
+                    <a th:href="@{/admin/matches}" class="btn btn-secondary btn-sm">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+
+                <!-- Match Form -->
+                <form th:action="@{/admin/matches/save}" method="post" class="admin-form" style="margin-top: 25px;">
+                    <input type="hidden" name="id" th:value="${match.id}">
+
+                    <div class="form-group">
+                        <label for="tournamentId">Thuộc giải đấu *</label>
+                        <select id="tournamentId" name="tournamentId" class="form-control" style="background-color: var(--bg-main);" required>
+                            <option value="">-- Chọn giải đấu --</option>
+                            <option th:each="t : ${tournaments}" 
+                                    th:value="${t.id}" 
+                                    th:text="${t.name + ' (' + t.season + ')'}"
+                                    th:selected="${match.tournament != null && t.id == match.tournament.id}">Tournament</option>
+                        </select>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="homeTeamId">Đội nhà *</label>
+                            <select id="homeTeamId" name="homeTeamId" class="form-control" style="background-color: var(--bg-main);" required>
+                                <option value="">-- Chọn đội nhà --</option>
+                                <option th:each="t : ${teams}" 
+                                        th:value="${t.id}" 
+                                        th:text="${t.name}"
+                                        th:selected="${match.homeTeam != null && t.id == match.homeTeam.id}">Team</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="awayTeamId">Đội khách *</label>
+                            <select id="awayTeamId" name="awayTeamId" class="form-control" style="background-color: var(--bg-main);" required>
+                                <option value="">-- Chọn đội khách --</option>
+                                <option th:each="t : ${teams}" 
+                                        th:value="${t.id}" 
+                                        th:text="${t.name}"
+                                        th:selected="${match.awayTeam != null && t.id == match.awayTeam.id}">Team</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="matchDate">Thời gian thi đấu *</label>
+                            <input type="datetime-local" id="matchDate" name="matchDate" class="form-control" style="background-color: var(--bg-main);"
+                                   th:value="${match.matchDate != null ? #temporals.format(match.matchDate, 'yyyy-MM-dd\'T\'HH:mm') : ''}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="round">Vòng đấu / Lượt đấu</label>
+                            <input type="text" id="round" name="round" class="form-control" 
+                                   th:value="${match.round}" placeholder="Ví dụ: Vòng 1, Vòng Bán Kết...">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="homeScore">Bàn thắng đội nhà *</label>
+                            <input type="number" id="homeScore" name="homeScore" class="form-control" min="0" 
+                                   th:value="${match.homeScore != null ? match.homeScore : 0}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="awayScore">Bàn thắng đội khách *</label>
+                            <input type="number" id="awayScore" name="awayScore" class="form-control" min="0" 
+                                   th:value="${match.awayScore != null ? match.awayScore : 0}" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="status">Trạng thái trận đấu *</label>
+                            <select id="status" name="status" class="form-control" style="background-color: var(--bg-main);" required>
+                                <option th:each="st : ${statuses}" 
+                                        th:value="${st.name()}" 
+                                        th:text="${st.name() == 'UPCOMING' ? 'Chưa diễn ra' : (st.name() == 'LIVE' ? 'Đang diễn ra' : 'Đã kết thúc')}"
+                                        th:selected="${match.status != null && st.name() == match.status.name()}">UPCOMING</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="stadium">Sân vận động</label>
+                            <input type="text" id="stadium" name="stadium" class="form-control" 
+                                   th:value="${match.stadium}" placeholder="Ví dụ: Wembley, Old Trafford...">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-floppy-disk"></i> Lưu Trận Đấu
+                        </button>
+                        <a th:href="@{/admin/matches}" class="btn btn-secondary">Hủy bỏ</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

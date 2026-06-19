@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html}" th:with="title='Đội Bóng', activePage='teams'">
+<head>
+    <title>Đội Bóng</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h1 class="news-feed-title"><i class="fa-solid fa-shield-halved text-primary"></i> Danh Sách Các Câu Lạc Bộ</h1>
+
+        <!-- Filter Bar -->
+        <div class="card" style="margin-bottom: 30px; padding: 20px;">
+            <form th:action="@{/teams}" method="get" style="display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 250px;">
+                    <label for="tournamentId" style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">Giải đấu</label>
+                    <select id="tournamentId" name="tournamentId" class="form-control" style="background-color: var(--bg-main);">
+                        <option value="">Tất cả giải đấu</option>
+                        <option th:each="t : ${tournaments}" 
+                                th:value="${t.id}" 
+                                th:text="${t.name}"
+                                th:selected="${t.id == currentTournamentId}">Tournament</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary" style="height: 45px; padding: 0 30px;">
+                        <i class="fa-solid fa-filter"></i> Lọc
+                    </button>
+                    <a th:href="@{/teams}" class="btn btn-secondary" style="height: 45px; padding: 0 20px; line-height: 45px; display: inline-flex; align-items: center;">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Clubs Grid -->
+        <div class="news-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+            <div th:each="t : ${teams}" class="card" style="text-align: center; padding: 30px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; transition: var(--transition);">
+                <div>
+                    <img th:src="${t.logoUrl != null && !t.logoUrl.isEmpty() ? t.logoUrl : 'https://api.dicebear.com/7.x/initials/svg?seed=' + t.name}" 
+                         alt="Club Logo" 
+                         style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px;">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin-bottom: 10px;" th:text="${t.name}">Club Name</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;" th:text="${t.shortName != null ? t.shortName : ''}">SHORTNAME</p>
+
+                    <div style="font-size: 0.85rem; color: var(--text-muted); text-align: left; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                        <span><i class="fa-solid fa-location-dot"></i> Sân nhà: <strong style="color: var(--text-main);" th:text="${t.stadium != null && !t.stadium.isEmpty() ? t.stadium : 'Chưa cập nhật'}">Stadium</strong></span>
+                        <span><i class="fa-solid fa-calendar-days"></i> Thành lập LĐ: <strong style="color: var(--text-main);" th:text="${t.foundedYear != null ? t.foundedYear : 'Chưa cập nhật'}">Year</strong></span>
+                        <span><i class="fa-solid fa-tag"></i> Biệt danh: <strong style="color: var(--text-main);" th:text="${t.nickname != null && !t.nickname.isEmpty() ? t.nickname : 'Chưa cập nhật'}">Nickname</strong></span>
+                        <span><i class="fa-solid fa-flag"></i> Mã FIFA: <strong style="color: var(--text-main);" th:text="${t.fifaCode != null && !t.fifaCode.isEmpty() ? t.fifaCode : 'Chưa cập nhật'}">FIFA Code</strong></span>
+                        <span><i class="fa-solid fa-trophy"></i> Thành tích: <strong style="color: var(--text-main);" th:text="${t.achievements != null && !t.achievements.isEmpty() ? t.achievements : 'Chưa có'}">Achievements</strong></span>
+                    </div>
+                </div>
+                
+                <a th:href="@{/teams/{id}(id=${t.id})}" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: center;">
+                    <i class="fa-solid fa-circle-info"></i> Xem Chi Tiết
+                </a>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(teams)}" class="card text-center text-muted py-5">
+            <i class="fa-solid fa-ban" style="font-size: 3rem; margin-bottom: 15px;"></i>
+            <p>Không tìm thấy đội bóng nào.</p>
+        </div>
+    </div>
+</body>
+</html>

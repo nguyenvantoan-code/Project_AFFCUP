@@ -1,0 +1,47 @@
+<div th:fragment="adminSidebar(activeItem)" class="admin-sidebar">
+    <div style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 800; padding: 12px 16px; margin-bottom: 15px; color: var(--secondary); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 8px;">
+        <i class="fa-solid fa-user-shield"></i> Trang Quản Trị
+    </div>
+    <ul class="admin-menu">
+        <li>
+            <a th:href="@{/admin}" class="admin-menu-item" th:classappend="${activeItem == 'dashboard'} ? 'active'">
+                <i class="fa-solid fa-chart-line"></i> Tổng Quan
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/admin/tournaments}" class="admin-menu-item" th:classappend="${activeItem == 'tournaments'} ? 'active'">
+                <i class="fa-solid fa-trophy"></i> Giải Đấu
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/admin/teams}" class="admin-menu-item" th:classappend="${activeItem == 'teams'} ? 'active'">
+                <i class="fa-solid fa-shield-halved"></i> Đội Bóng
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/admin/players}" class="admin-menu-item" th:classappend="${activeItem == 'players'} ? 'active'">
+                <i class="fa-solid fa-users"></i> Cầu Thủ
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/admin/matches}" class="admin-menu-item" th:classappend="${activeItem == 'matches'} ? 'active'">
+                <i class="fa-solid fa-calendar-days"></i> Trận Đấu
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/admin/news}" class="admin-menu-item" th:classappend="${activeItem == 'news'} ? 'active'">
+                <i class="fa-solid fa-newspaper"></i> Tin Tức
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/admin/users}" class="admin-menu-item" th:classappend="${activeItem == 'users'} ? 'active'">
+                <i class="fa-solid fa-user-gear"></i> Thành Viên
+            </a>
+        </li>
+        <li style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+            <a th:href="@{/}" class="admin-menu-item" style="color: var(--primary);">
+                <i class="fa-solid fa-house"></i> Về Trang Chủ
+            </a>
+        </li>
+    </ul>
+</div>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="layout :: html" th:with="title='Lịch Thi Đấu', activePage='matches'">
+<head>
+  <title>Lịch Thi Đấu</title>
+</head>
+<body>
+<div th:fragment="content">
+  <h1 class="mb-4"><i class="fa-solid fa-calendar-days text-muted"></i> Lịch Thi Đấu & Kết Quả</h1>
+
+  <div class="card mb-4 p-3">
+    <form th:action="@{/matches}" method="get" class="row g-3 align-items-end">
+      <div class="col-sm-5">
+        <label class="form-label">Giải đấu</label>
+        <select class="form-select" name="tournamentId" id="tournamentId">
+          <option value="">Tất cả giải đấu</option>
+          <option th:each="t : ${tournaments}"
+                  th:value="${t.id}"
+                  th:text="${t.name + ' - ' + t.season}"
+                  th:selected="${t.id == currentTournamentId}">Giải</option>
+        </select>
+      </div>
+      <div class="col-sm-4">
+        <label class="form-label">Trạng thái</label>
+        <select class="form-select" name="status" id="status">
+          <option value="">Tất cả</option>
+          <option value="UPCOMING" th:selected="${currentStatus == 'UPCOMING'}">Sắp diễn ra</option>
+          <option value="LIVE" th:selected="${currentStatus == 'LIVE'}">Đang diễn ra</option>
+          <option value="FINISHED" th:selected="${currentStatus == 'FINISHED'}">Đã kết thúc</option>
+        </select>
+      </div>
+      <div class="col-sm-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Lọc</button>
+        <a th:href="@{/matches}" class="btn btn-outline-secondary">Reset</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="row gy-3">
+    <div class="col-12" th:each="m : ${matches}">
+      <div class="p-3 bg-white aff-card d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center" style="gap:18px">
+          <div class="text-end me-3" style="min-width:160px">
+            <div class="team-name" th:text="${m.homeTeam.name}">Home Team</div>
+          </div>
+          <div class="text-center" style="width:150px">
+            <div class="team-score" th:text="${m.status.name() == 'UPCOMING' ? 'vs' : m.homeScore + ' - ' + m.awayScore}">0 - 0</div>
+            <div class="text-muted small" th:text="${m.status.name() == 'LIVE' ? 'LIVE' : #temporals.format(m.matchDate,'dd MMM yyyy HH:mm')}">29 Dec 2008</div>
+          </div>
+          <div style="min-width:160px">
+            <div class="team-name" th:text="${m.awayTeam.name}">Away Team</div>
+          </div>
+        </div>
+        <div class="text-end">
+          <a th:href="@{/matches/{id}(id=${m.id})}" class="btn btn-outline-primary">Xem chi tiết</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div th:if="${#lists.isEmpty(matches)}" class="text-center text-muted py-5">
+    <i class="fa-solid fa-ban fa-2x mb-3"></i>
+    <p>Không có trận đấu nào khớp với điều kiện lọc.</p>
+  </div>
+</div>
+</body>
+</html>

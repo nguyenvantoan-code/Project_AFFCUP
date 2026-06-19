@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+  <title>Chi tiết trận đấu</title>
+  <!-- Thêm đoạn CSS vẽ Timeline cực mượt này vào -->
+  <style th:fragment="custom-css">
+    .match-header {
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .score-board {
+      font-size: 3rem;
+      font-weight: bold;
+      padding: 0 20px;
+    }
+
+    /* CSS Timeline chuyên nghiệp */
+    .timeline {
+      position: relative;
+      padding: 20px 0;
+    }
+    /* Đường kẻ dọc ở giữa */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background-color: #dee2e6;
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .timeline-left, .timeline-right {
+      width: 45%;
+    }
+    .timeline-left {
+      text-align: right;
+      padding-right: 25px;
+    }
+    .timeline-right {
+      text-align: left;
+      padding-left: 25px;
+    }
+    /* Ô tròn hiển thị số phút */
+    .timeline-center {
+      width: 10%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .timeline-minute {
+      background-color: #fff;
+      border: 2px solid #dee2e6;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+      color: #495057;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    /* CSS cho các Icon sự kiện */
+    .event-icon {
+      margin: 0 8px;
+      font-size: 1.1rem;
+    }
+    .icon-goal { color: #212529; } /* Quả bóng đen */
+    .icon-yellow-card { color: #ffc107; } /* Thẻ vàng */
+    .icon-red-card { color: #dc3545; } /* Thẻ đỏ */
+    .icon-sub { color: #28a745; } /* Thay người xanh lá */
+    .event-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+<div th:fragment="content">
+
+  <!-- 1. HEADER TRẬN ĐẤU (Bảng tỷ số tổng quan) -->
+  <div class="match-header text-center">
+    <h5 class="text-muted mb-3" th:text="${match.tournament.name}">Giải đấu</h5>
+    <div class="d-flex justify-content-center align-items-center mb-2">
+      <h3 class="m-0" th:text="${match.homeTeam.name}">Home Team</h3>
+      <div class="score-board" th:text="${match.status.name() == 'UPCOMING' ? 'vs' : match.homeScore + ' - ' + match.awayScore}">1 - 1</div>
+      <h3 class="m-0" th:text="${match.awayTeam.name}">Away Team</h3>
+    </div>
+    <div class="text-muted">
+      <i class="fa-regular fa-calendar me-1"></i> <span th:text="${#temporals.format(match.matchDate,'dd MMM yyyy HH:mm')}">Time</span>
+      <span class="mx-2">|</span>
+      <i class="fa-solid fa-location-dot me-1"></i> <span th:text="${match.stadium}">Stadium</span>
+    </div>
+  </div>
+  <div class="row justify-content-center mb-4" th:if="${match.highlightUrl != null and match.highlightUrl != ''}">
+    <div class="col-md-10">
+      <h4 class="mb-3 text-center border-bottom pb-2">Video Highlight</h4>
+      <div class="ratio ratio-16x9 shadow-sm rounded overflow-hidden">
+        <iframe th:src="${match.highlightUrl}"
+                title="Match Highlight"
+                allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+  <!-- 2. TIMELINE DIỄN BIẾN TRẬN ĐẤU -->
+  <h4 class="mb-4 text-center border-bottom pb-2">Diễn biến chính</h4>
+
+  <div class="card p-4 border-0 shadow-sm">
+    <div class="timeline">
+
+      <!-- Hiển thị thông báo nếu chưa có dữ liệu sự kiện -->
+      <div th:if="${#lists.isEmpty(events)}" class="text-center text-muted py-4">
+        <i class="fa-solid fa-info-circle mb-2 fa-2x"></i>
+        <p>Chưa có dữ liệu diễn biến cho trận đấu này.</p>
+      </div>
+
+      <!-- Vòng lặp duyệt qua từng sự kiện -->
+      <div th:each="event : ${events}" class="timeline-item">
+
+        <!-- CỘT TRÁI (Nếu sự kiện thuộc về Đội Nhà) -->
+        <div class="timeline-left">
+          <th:block th:if="${event.team != null and event.team.id == match.homeTeam.id}">
+            <span class="event-text" th:text="${event.player != null ? event.player.name : 'Cầu thủ'}">Tên Cầu Thủ</span>
+            <!-- Render icon dựa vào loại sự kiện -->
+            <i th:if="${event.eventType.name() == 'GOAL'}" class="fa-regular fa-futbol event-icon icon-goal"></i>
+            <i th:if="${event.eventType.name() == 'YELLOW_CARD'}" class="fa-solid fa-square event-icon icon-yellow-card"></i>
+            <i th:if="${event.eventType.name() == 'RED_CARD'}" class="fa-solid fa-square event-icon icon-red-card"></i>
+            <i th:if="${event.eventType.name() == 'SUBSTITUTION'}" class="fa-solid fa-right-left event-icon icon-sub"></i>
+          </th:block>
+        </div>
+
+        <!-- CỘT GIỮA (Phút ghi bàn) -->
+        <div class="timeline-center">
+          <div class="timeline-minute" th:text="${event.minute} + '\''">90'</div>        </div>
+
+        <!-- CỘT PHẢI (Nếu sự kiện thuộc về Đội Khách) -->
+        <div class="timeline-right">
+          <th:block th:if="${event.team != null and event.team.id == match.awayTeam.id}">
+            <!-- Icon đặt trước tên cầu thủ cho đẹp mắt -->
+            <i th:if="${event.eventType.name() == 'GOAL'}" class="fa-regular fa-futbol event-icon icon-goal"></i>
+            <i th:if="${event.eventType.name() == 'YELLOW_CARD'}" class="fa-solid fa-square event-icon icon-yellow-card"></i>
+            <i th:if="${event.eventType.name() == 'RED_CARD'}" class="fa-solid fa-square event-icon icon-red-card"></i>
+            <i th:if="${event.eventType.name() == 'SUBSTITUTION'}" class="fa-solid fa-right-left event-icon icon-sub"></i>
+            <span class="event-text" th:text="${event.player != null ? event.player.name : 'Cầu thủ'}">Tên Cầu Thủ</span>
+          </th:block>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="text-center mt-4">
+    <a th:href="@{/matches}" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Quay lại lịch thi đấu</a>
+  </div>
+</div>
+</body>
+</html>
